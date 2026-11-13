@@ -1,0 +1,180 @@
+-- | Set 6, Module E: Cardinality, totality, parsing and round trips
+--
+-- The /cardinality/ of a type is the number of distinct values it has.
+-- @Bool@ has 2. @Maybe Bool@ has 3: @Nothing@, @Just False@, @Just True@.
+-- A pair has the product of its parts' cardinalities, and @Either a b@ has
+-- the sum.
+--
+-- A function is /total/ if it returns a value for EVERY input of its type:
+-- no exception, no endless loop. @head@ is /partial/: it fails on @[]@.
+--
+-- /Parsing/ turns less structured data (a @String@) into more structured
+-- data (a type of your own). Since not every String is valid, a parser
+-- returns @Maybe@ or @Either@. /Rendering/ goes the other way.
+--
+-- A /round trip/ is rendering a value and parsing the text back. If the
+-- result is the original value, the round trip holds:
+--
+-- > parse (render x) == Just x
+--
+-- Going the other way (text, parse, render) need not give the same text.
+-- Cardinality explains why: there are far more Strings than values.
+module Set06.E_ParsingRoundTrip where
+
+import Data.Char (isDigit, toLower)
+import Data.List (sort)
+import Lhbe.Check
+
+-- ---------------------------------------------------------------------
+-- Worked example (done for you)
+-- ---------------------------------------------------------------------
+
+-- | Every value of type Bool. Two values, so the cardinality is 2.
+allBools :: [Bool]
+allBools = [False, True]
+
+-- ---------------------------------------------------------------------
+-- Exercises: cardinality
+-- ---------------------------------------------------------------------
+
+-- - [ ] **a** Every value of type @Maybe Bool@, each exactly once, in any
+-- order.
+allMaybeBools :: [Maybe Bool]
+allMaybeBools = todo
+
+-- - [ ] **b** Every value of type @(Bool, Ordering)@, each exactly once, in
+-- any order. `Ordering` has three values: `LT`, `EQ`, `GT`.
+allPairs :: [(Bool, Ordering)]
+allPairs = todo
+
+-- - [ ] **c** The cardinality of each type, in this order: @Bool@,
+-- @Maybe Bool@, @Either Bool Ordering@, @(Bool, Bool, Bool)@ and
+-- @Bool -> Bool@. Work out the last one by reasoning about how many
+-- different functions exist.
+cardinalities :: [Int]
+cardinalities = todo
+
+-- - [ ] **d** Now prove your answer for the last one: write every function
+-- of type @Bool -> Bool@, each exactly once, in any order.
+allBoolFunctions :: [Bool -> Bool]
+allBoolFunctions = todo
+
+-- ---------------------------------------------------------------------
+-- Exercises: totality
+-- ---------------------------------------------------------------------
+
+-- - [ ] **e** A total version of `head`: the first element, or `Nothing`.
+safeHead :: [a] -> Maybe a
+safeHead = todo
+
+-- - [ ] **f** Whole-number division with `div` that is total: `Nothing` when
+-- the divisor is zero.
+safeDivide :: Int -> Int -> Maybe Int
+safeDivide = todo
+
+data Status = Pending | Shipped | Delivered
+  deriving (Show, Eq, Enum, Bounded)
+
+-- - [ ] **g** The next status of an order. @Delivered@ has no next status.
+-- `succ` would crash on it; write a total function without `succ`.
+nextStatus :: Status -> Maybe Status
+nextStatus = todo
+
+-- ---------------------------------------------------------------------
+-- Exercises: parsing and round trips
+-- ---------------------------------------------------------------------
+
+-- - [ ] **h** Render a status as lower-case text: @"pending"@, @"shipped"@,
+-- @"delivered"@.
+renderStatus :: Status -> String
+renderStatus = todo
+
+-- - [ ] **i** Parse text into a status, ignoring upper or lower case:
+-- @"Shipped"@ and @"SHIPPED"@ both give `Shipped`. Anything else is
+-- `Nothing`. It must be total.
+parseStatus :: String -> Maybe Status
+parseStatus = todo
+
+-- A parser that is wrong on purpose, for the next exercise.
+brokenParse :: String -> Maybe Status
+brokenParse "delivered" = Just Shipped
+brokenParse s = parseStatus s
+
+-- - [ ] **j** Does the round trip hold for this value? Take the render
+-- function, the parse function and a value, and say whether parsing the
+-- rendered text gives back the value. It works for any type with `Eq`.
+roundTrips :: Eq a => (a -> String) -> (String -> Maybe a) -> a -> Bool
+roundTrips = todo
+
+-- - [ ] **k** Find a String that `parseStatus` accepts but that is NOT what
+-- `renderStatus` gives for the status it parsed. The round trip from text
+-- fails for it.
+nonCanonical :: String
+nonCanonical = todo
+
+-- - [ ] **l** Parse then render: @"SHIPPED"@ becomes @Just "shipped"@, and
+-- text that does not parse gives `Nothing`. Use `case`.
+normalizeStatus :: String -> Maybe String
+normalizeStatus = todo
+
+-- | A percentage from 0 to 100.
+newtype Percent = Percent Int deriving (Show, Eq)
+
+-- - [ ] **m** Render a percentage with a percent sign: @Percent 50@ is
+-- @"50%"@.
+renderPercent :: Percent -> String
+renderPercent = todo
+
+-- - [ ] **n** Parse text like @"50%"@. The text must be one to three digits
+-- followed by @%@, and the number must be at most 100. Everything else is
+-- `Nothing`, including @""@, @"%"@, @"50"@, @"-5%"@ and @"101%"@. Beware of
+-- functions that crash on an empty list.
+parsePercent :: String -> Maybe Percent
+parsePercent = todo
+
+
+main :: IO ()
+main =
+  runChecks "Set 6 / E_ParsingRoundTrip"
+    [ check "a" [Nothing, Just False, Just True] (sort allMaybeBools)
+    , check "b" [(False, LT), (False, EQ), (False, GT), (True, LT), (True, EQ), (True, GT)] (sort allPairs)
+    , check "c" [2, 3, 5, 8, 4] cardinalities
+    , check "d" [(False, False), (False, True), (True, False), (True, True)] (sort (map (\f -> (f False, f True)) allBoolFunctions))
+    , check "e" (Just 1) (safeHead [1, 2, 3 :: Int])
+    , check "e (empty)" Nothing (safeHead ([] :: [Int]))
+    , check "f" (Just 3) (safeDivide 7 2)
+    , check "f (zero)" Nothing (safeDivide 5 0)
+    , check "f (zero numerator)" (Just 0) (safeDivide 0 5)
+    , check "g" (Just Shipped) (nextStatus Pending)
+    , check "g (middle)" (Just Delivered) (nextStatus Shipped)
+    , check "g (last)" Nothing (nextStatus Delivered)
+    , check "h" ["pending", "shipped", "delivered"] (map renderStatus [Pending, Shipped, Delivered])
+    , check "i" (Just Shipped) (parseStatus "shipped")
+    , check "i (capital)" (Just Pending) (parseStatus "Pending")
+    , check "i (upper)" (Just Delivered) (parseStatus "DELIVERED")
+    , check "i (unknown)" Nothing (parseStatus "lost")
+    , check "i (empty)" Nothing (parseStatus "")
+    , check "j" True (roundTrips renderStatus parseStatus Pending)
+    , check "j (all)" True (all (roundTrips renderStatus parseStatus) [minBound .. maxBound])
+    , check "j (broken parser)" False (roundTrips renderStatus brokenParse Delivered)
+    , check "j (broken parser, other value)" True (roundTrips renderStatus brokenParse Pending)
+    , checkWith "k" (\s -> case parseStatus s of { Just st -> renderStatus st /= s; Nothing -> False }) nonCanonical
+    , check "l" (Just "shipped") (normalizeStatus "SHIPPED")
+    , check "l (already canonical)" (Just "pending") (normalizeStatus "pending")
+    , check "l (unknown)" Nothing (normalizeStatus "lost")
+    , check "l (twice)" (Just "shipped") (maybe Nothing normalizeStatus (normalizeStatus "SHIPPED"))
+    , check "m" "50%" (renderPercent (Percent 50))
+    , check "m (zero)" "0%" (renderPercent (Percent 0))
+    , check "n" (Just (Percent 50)) (parsePercent "50%")
+    , check "n (zero)" (Just (Percent 0)) (parsePercent "0%")
+    , check "n (hundred)" (Just (Percent 100)) (parsePercent "100%")
+    , check "n (too big)" Nothing (parsePercent "101%")
+    , check "n (only sign)" Nothing (parsePercent "%")
+    , check "n (empty)" Nothing (parsePercent "")
+    , check "n (no sign)" Nothing (parsePercent "50")
+    , check "n (not digits)" Nothing (parsePercent "5x%")
+    , check "n (negative)" Nothing (parsePercent "-5%")
+    , check "n (round trip)" (map Just (map Percent [0 .. 100])) (map (\p -> parsePercent (renderPercent p)) (map Percent [0 .. 100]))
+    ]
+
+-- $> main

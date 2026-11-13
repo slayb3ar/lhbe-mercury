@@ -1,0 +1,14 @@
+# Haskell build output (at any depth)
+dist-newstyle/
+.ghc.environment.*
+*.hi
+*.o
+
+# Python tooling
+__pycache__/
+*.pyc
+.venv/
+
+# Local OS and agent state
+.DS_Store
+.pi/
