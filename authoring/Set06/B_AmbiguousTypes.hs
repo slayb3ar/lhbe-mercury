@@ -62,11 +62,15 @@ sumFromText :: String -> Int
 sumFromText s = sum (read s :: [Int])
 -- SOLUTION-END
 
--- - [ ] **d** Is the text a whole number? Use `readMaybe` from Text.Read
--- and `isJust`. @"12.5"@ is not a whole number.
+-- - [ ] **d** Is the text a whole number representable as Int?
+-- Parse as Integer and check Int bounds before conversion; readMaybe @Int
+-- alone wraps oversized values. Use `readMaybe @Integer` from Text.Read
+-- and inspect the result with case. @"12.5"@ is not a whole number.
 looksLikeInt :: String -> Bool
 -- SOLUTION-BEGIN
-looksLikeInt s = isJust (readMaybe @Int s)
+looksLikeInt s = case readMaybe @Integer s of
+  Just n -> n >= toInteger (minBound :: Int) && n <= toInteger (maxBound :: Int)
+  Nothing -> False
 -- SOLUTION-END
 
 -- - [ ] **e** Is the text a decimal number? Same text, different type, so a

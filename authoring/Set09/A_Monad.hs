@@ -26,6 +26,7 @@ module Set09.A_Monad where
 import Control.Monad (foldM)
 import Data.Char (isDigit)
 import Data.IORef
+import Lhbe.Parse (decimalInt)
 import Lhbe.Check
 
 -- Helpers (all given).
@@ -33,9 +34,7 @@ import Lhbe.Check
 type Env = [(String, String)]
 
 parseInt :: String -> Maybe Int
-parseInt s
-  | not (null s) && all isDigit s = Just (read s)
-  | otherwise = Nothing
+parseInt = decimalInt
 
 managerOf :: String -> Maybe String
 managerOf name = lookup name [("ann", "bob"), ("bob", "cat"), ("dan", "cat"), ("eve", "fay")]

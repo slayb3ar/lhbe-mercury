@@ -100,14 +100,14 @@ printReceipt :: (String -> IO ()) -> [(String, Int)] -> IO ()
 printReceipt say items = say (receiptText items)
 -- SOLUTION-END
 
--- - [ ] **i** A real program: greet "Ada" using the real `putStrLn`.
+-- MANUAL i: A real program: greet "Ada" using the real `putStrLn`.
 -- Run it in GHCi (just type @welcome@) and watch it print.
 welcome :: IO ()
 -- SOLUTION-BEGIN
 welcome = greetWith putStrLn "Ada"
 -- SOLUTION-END
 
--- - [ ] **j** The same with the name left open. The type of the whole
+-- MANUAL j: The same with the name left open. The type of the whole
 -- expression is the clue: what is the type of @greetWith putStrLn@?
 greetPrinter :: String -> IO ()
 -- SOLUTION-BEGIN
@@ -136,6 +136,7 @@ twice action = andThen action action
 -- MENTOR: Ask "what is the difference between defining an action and running it?" Let the learner find out in GHCi by defining `welcome` and then typing it.
 -- MENTOR: Exercise c: expect a type error from `++ qty`. Ask "what is the type of qty?" and "what does ++ want?". Let them find `show` via the error or Hoogle.
 -- MENTOR: Exercise k: ask "what is the type of the whole if-expression?" and "what must each branch have in common?" Mirrors Set 0 but now the branches are actions.
+-- MENTOR: Manual i/j: run welcome and greetPrinter "Bo". Observe exactly Hello, Ada! and Hello, Bo!, each on its own line. A green main does not assess these tasks.
 -- MENTOR: Exercise j: ask the learner to say the type of `greetWith putStrLn` before writing it, then use a typed hole to confirm.
 -- MENTOR: Exercise f/l: if the learner tries to write two `say` calls side by side, ask what type that expression would have and where the second result goes.
 
@@ -155,8 +156,6 @@ main =
     , check "g (one)" "Widget x3" (receiptText [("Widget", 3)])
     , check "g (edge)" "" (receiptText [])
     , checkIO "h" ["Widget x3\nGadget x1"] (captureOutput (\say -> printReceipt say [("Widget", 3), ("Gadget", 1)]))
-    , check "i" True (welcome `seq` True)
-    , check "j" True (greetPrinter `seq` True)
     , checkIO "k" ["Widget: 5 in stock"] (captureOutput (\say -> reportStock say "Widget" 5))
     , checkIO "k (zero)" ["Widget: out of stock"] (captureOutput (\say -> reportStock say "Widget" 0)) -- check "k (zero)"
     , checkIO "l" 2 (countRuns twice)

@@ -1,49 +1,51 @@
 # Progress
 
-Tick a box when the module's `main` shows all `[x]`.
+Three separate gates: automated checks, requested task/code review, mentor mastery. Green tests alone do not imply completion. See ORIENTATION.md and REQUIRED_PATH.md.
 
-- [ ] `Set00.A_Values` (14 exercises)
-- [ ] `Set00.B_Functions` (12 exercises)
-- [ ] `Set00.C_Lists` (11 exercises)
-- [ ] `Set00.D_ReadingErrors` (5 exercises)
-- [ ] `Set01.A_TypeSignatures` (11 exercises)
-- [ ] `Set01.B_TypedHoles` (7 exercises)
-- [ ] `Set01.C_Hoogle` (12 exercises)
-- [ ] `Set01.D_Map` (12 exercises)
-- [ ] `Set01.E_OperatorsAndEta` (13 exercises)
-- [ ] `Set02.A_WholePrograms` (12 exercises)
-- [ ] `Set02.B_ReasoningWithTypes` (12 exercises)
-- [ ] `Set02.C_InlineAnnotations` (11 exercises)
-- [ ] `Set02.D_DoBasics` (10 exercises)
-- [ ] `Set02.E_Maybe` (12 exercises)
-- [ ] `Set03.A_Enums` (12 exercises)
-- [ ] `Set03.B_ProductsAndSums` (13 exercises)
-- [ ] `Set03.C_CaseAndGuards` (12 exercises)
-- [ ] `Set03.D_IO` (12 exercises)
-- [ ] `Set04.A_ImportsExports` (12 exercises)
-- [ ] `Set04.B_Typeclasses` (12 exercises)
-- [ ] `Set04.C_InstancesDeriving` (12 exercises)
-- [ ] `Set04.D_NumHierarchy` (14 exercises)
-- [ ] `Set04.E_RedundantConstraints` (12 exercises)
-- [ ] `Set05.A_Records` (13 exercises)
-- [ ] `Set05.B_Extensions` (12 exercises)
-- [ ] `Set05.C_DollarAndDot` (13 exercises)
-- [ ] `Set06.A_Either` (13 exercises)
-- [ ] `Set06.B_AmbiguousTypes` (11 exercises)
-- [ ] `Set06.C_SemigroupMonoid` (11 exercises)
-- [ ] `Set06.D_OverloadedStrings` (10 exercises)
-- [ ] `Set06.E_ParsingRoundTrip` (14 exercises)
-- [ ] `Set07.A_Foldable` (13 exercises)
-- [ ] `Set07.B_NonStrict` (11 exercises)
-- [ ] `Set07.C_Kinds` (10 exercises)
-- [ ] `Set07.D_Functor` (12 exercises)
-- [ ] `Set08.A_Applicative` (14 exercises)
-- [ ] `Set08.B_ParseDontValidate` (12 exercises)
-- [ ] `Set08.C_ModelingTheRealWorld` (14 exercises)
-- [ ] `Set09.A_Monad` (14 exercises)
-- [ ] `Set09.B_DoDesugaring` (12 exercises)
-- [ ] `Set09.C_Hierarchy` (12 exercises)
-- [ ] `Set09.D_ReaderWriterState` (14 exercises)
-- [ ] `Set10.A_MaybeTExceptT` (14 exercises)
-- [ ] `Set10.B_ReaderTStateT` (13 exercises)
-- [ ] `Set10.C_DesignStacks` (13 exercises)
+| Module | Automated | Task/code review | Mentor mastery |
+| --- | --- | --- | --- |
+| `Set00.A_Values` | [ ] | [ ] | [ ] |
+| `Set00.B_Functions` | [ ] | [ ] | [ ] |
+| `Set00.C_Lists` | [ ] | [ ] | [ ] |
+| `Set00.D_ReadingErrors` | [ ] | [ ] | [ ] |
+| `Set01.A_TypeSignatures` | [ ] | [ ] | [ ] |
+| `Set01.B_TypedHoles` | [ ] | [ ] | [ ] |
+| `Set01.C_Hoogle` | [ ] | [ ] | [ ] |
+| `Set01.D_Map` | [ ] | [ ] | [ ] |
+| `Set01.E_OperatorsAndEta` | [ ] | [ ] | [ ] |
+| `Set02.A_WholePrograms` | [ ] | [ ] | [ ] |
+| `Set02.B_ReasoningWithTypes` | [ ] | [ ] | [ ] |
+| `Set02.C_InlineAnnotations` | [ ] | [ ] | [ ] |
+| `Set02.D_DoBasics` | [ ] | [ ] | [ ] |
+| `Set02.E_Maybe` | [ ] | [ ] | [ ] |
+| `Set03.A_Enums` | [ ] | [ ] | [ ] |
+| `Set03.B_ProductsAndSums` | [ ] | [ ] | [ ] |
+| `Set03.C_CaseAndGuards` | [ ] | [ ] | [ ] |
+| `Set03.D_IO` | [ ] | [ ] | [ ] |
+| `Set04.A_ImportsExports` | [ ] | [ ] | [ ] |
+| `Set04.B_Typeclasses` | [ ] | [ ] | [ ] |
+| `Set04.C_InstancesDeriving` | [ ] | [ ] | [ ] |
+| `Set04.D_NumHierarchy` | [ ] | [ ] | [ ] |
+| `Set04.E_RedundantConstraints` | [ ] | [ ] | [ ] |
+| `Set05.A_Records` | [ ] | [ ] | [ ] |
+| `Set05.B_Extensions` | [ ] | [ ] | [ ] |
+| `Set05.C_DollarAndDot` | [ ] | [ ] | [ ] |
+| `Set06.A_Either` | [ ] | [ ] | [ ] |
+| `Set06.B_AmbiguousTypes` | [ ] | [ ] | [ ] |
+| `Set06.C_SemigroupMonoid` | [ ] | [ ] | [ ] |
+| `Set06.D_OverloadedStrings` | [ ] | [ ] | [ ] |
+| `Set06.E_ParsingRoundTrip` | [ ] | [ ] | [ ] |
+| `Set07.A_Foldable` | [ ] | [ ] | [ ] |
+| `Set07.B_NonStrict` | [ ] | [ ] | [ ] |
+| `Set07.C_Kinds` | [ ] | [ ] | [ ] |
+| `Set07.D_Functor` | [ ] | [ ] | [ ] |
+| `Set08.A_Applicative` | [ ] | [ ] | [ ] |
+| `Set08.B_ParseDontValidate` | [ ] | [ ] | [ ] |
+| `Set08.C_ModelingTheRealWorld` | [ ] | [ ] | [ ] |
+| `Set09.A_Monad` | [ ] | [ ] | [ ] |
+| `Set09.B_DoDesugaring` | [ ] | [ ] | [ ] |
+| `Set09.C_Hierarchy` | [ ] | [ ] | [ ] |
+| `Set09.D_ReaderWriterState` | [ ] | [ ] | [ ] |
+| `Set10.A_MaybeTExceptT` | [ ] | [ ] | [ ] |
+| `Set10.B_ReaderTStateT` | [ ] | [ ] | [ ] |
+| `Set10.C_DesignStacks` | [ ] | [ ] | [ ] |

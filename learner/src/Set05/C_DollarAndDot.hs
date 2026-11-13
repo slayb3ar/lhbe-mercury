@@ -101,6 +101,8 @@ countDigits :: String -> Int
 countDigits s = length (filter isDigit s)
 
 -- - [ ] **j** Eta-reduce: remove @x@. The result applies @f@ twice.
+-- This behaviour comes from the task, not the type alone: ignoring f or
+-- applying it once or three times also inhabits this type.
 twice :: (a -> a) -> a -> a
 twice f x = f (f x)
 

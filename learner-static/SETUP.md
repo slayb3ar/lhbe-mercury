@@ -1,49 +1,66 @@
 # Setup
 
-You need GHC (the compiler), cabal (the build tool) and, ideally,
-ghciwatch (reloads and runs tests when you save).
+Maintainer verification: GHC 9.12.4, cabal-install 3.16.1.0.
+Other compiler versions are not yet supported by the starter expectations.
+Dependencies are base and transformers (not just base); see lhbe.cabal.
+The ten-business-day target is a pilot hypothesis, not a guarantee.
 
-## 1. GHC and cabal
+## Install
 
-Install GHCup from https://www.haskell.org/ghcup/ and follow its prompts.
-Then:
-
-```
-ghcup install ghc recommended
-ghcup set ghc recommended
-ghcup install cabal recommended
-```
-
-(`ghcup tui` does the same with a menu.) This project needs GHC 9.2 or newer,
-because it uses the GHC2021 language edition.
-
-## 2. ghciwatch
-
-Follow the install page at https://mercurytechnologies.github.io/ghciwatch/install.html
-Note: ghciwatch is in maintenance mode, but it works and is what this
-program is built around. If you can't install it, use `./run-fallback.sh`
-and type `:r` then `main` after each save.
-
-## 3. Check it
-
-```
+Install GHCup using https://www.haskell.org/ghcup/, then:
+```sh
+ghcup install ghc 9.12.4
+ghcup set ghc 9.12.4
+ghcup install cabal 3.16.1.0
+ghcup set cabal 3.16.1.0
 ./check-setup.sh
-./run.sh
 ```
+These GHCup installation commands have not been tested on a clean machine.
+Allow Cabal to initialize its index if requested; do not replace your source
+tree or regenerate exercises to fix setup.
 
-The first run builds nothing heavy (the project depends only on `base`), but
-`cabal` may download its package index once.
+## Selected-module GHCi workflow (fallback)
 
-## 4. Window layout (this matters)
+From this learner directory:
+```sh
+./run-fallback.sh Set00.A_Values
+```
+The argument defaults to Set00.A_Values. At the GHCi prompt:
+```text
+main
+:r
+main
+:load src/Set00/B_Functions.hs
+main
+:t triple
+:quit
+```
+Save in your editor before :r. :load switches the selected module; typing
+main after loading runs that module's checks. Not every manual learning task
+is checked by main. Keep editor and terminal side by side.
+After a failed reload, repair the first error, save, and :r again.
+Use :load again if the prompt has lost the intended module context.
 
-Put your editor and the `./run.sh` terminal side by side so you can see test
-output the moment you save. If you ever have to switch windows to see
-results, your feedback loop is too slow.
+If an exercise hangs, press Ctrl-C. If the prompt does not return, terminate
+the terminal session, repair the looping definition, and restart this command.
+Do not keep waiting indefinitely. The maintainer verifier has a 45-second
+per-module bound; interactive GHCi does not.
+
+## Optional watcher — release gate still open
+
+Install using https://mercurytechnologies.github.io/ghciwatch/install.html
+and run ./run.sh. The actual installation and save-to-test workflow have
+NOT been verified here: ghciwatch was unavailable. Prefer the selected-module
+fallback until the maintainer completes the watcher acceptance matrix.
+
+Watcher acceptance must cover initial load, save-triggered checks, type-error
+recovery, typed holes, switching files, and interrupt/restart after a hang.
+Do not interpret successful GHC-only verification as evidence for this loop.
 
 ## Troubleshooting
 
-- `cabal: command not found`: restart your terminal after installing GHCup.
-- Nothing prints on save: make sure you saved inside `src/`, and that
-  `./run.sh` is still running.
-- Module fails to load: read the first error. Fix that one first; the rest
-  often disappear.
+- Missing command: restart your shell after installation; inspect ghc --version
+  and cabal --version.
+- A check marked [!] may be intentional starter code. Read its instructions;
+  do not dismiss a new [!] after your changes.
+- A green test is only one of three progress gates; see ORIENTATION.md.

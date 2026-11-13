@@ -24,6 +24,7 @@ module Set02.E_Maybe where
 
 import Data.Char (isDigit)
 import Data.Maybe (catMaybes, fromMaybe, isJust)
+import Lhbe.Parse (decimalInt)
 import Lhbe.Check
 
 -- The shop's prices, used in many exercises.
@@ -95,10 +96,11 @@ knownPrices :: [String] -> [Int]
 knownPrices names = catMaybes (map priceOf names)
 
 -- - [ ] **k** Read a quantity from text. Only a non-empty String made
--- entirely of digits is valid; anything else is Nothing.
+-- entirely of digits that fits in Int is valid; anything else is Nothing.
+-- The given decimalInt helper checks bounds before converting from Integer.
 -- @parseQuantity "12"@ is @Just 12@; "" and "1x" and "-3" are Nothing.
 parseQuantity :: String -> Maybe Int
-parseQuantity s = if not (null s) && all isDigit s then Just (read s) else Nothing
+parseQuantity = decimalInt
 
 -- - [ ] **l** Stretch: the cost of an order line, given a product name and
 -- a quantity as text: price times quantity. Nothing if the product is
@@ -145,6 +147,8 @@ main =
     , check "j" [3, 5] (knownPrices ["apple", "kiwi", "pear"])
     , check "j (edge)" [] (knownPrices [])
     , check "k" (Just 12) (parseQuantity "12")
+    , check "k (max)" (Just maxBound) (parseQuantity (show (maxBound :: Int)))
+    , check "k (overflow)" Nothing (parseQuantity (show (toInteger (maxBound :: Int) + 1)))
     , check "k (leading zeros)" (Just 7) (parseQuantity "007")
     , check "k (empty)" Nothing (parseQuantity "")
     , check "k (letters)" Nothing (parseQuantity "1x")

@@ -207,7 +207,9 @@ cancel _ _ = Left "order cannot be cancelled"
 -- type `Discount` (replace the placeholder) and parse it from text:
 -- "10%" and "100%" are percentages, "500c" is an amount, "freeship" is
 -- free shipping. Anything else (including "0%", "101%", "0c", "10") is a
--- `Left` with any message you like.
+-- `Left` with any message you like. Parse digits as Integer and validate
+-- before conversion; amounts must fit in Int. These financial examples
+-- simplify real pricing, currency, overflow and rounding policies.
 -- SOLUTION-BEGIN stub: data Discount = DesignDiscount\n\nparseDiscount :: String -> Either String Discount\nparseDiscount = todo
 data Discount
   = PercentOff Int
@@ -222,15 +224,15 @@ parseDiscount s = case span isDigit s of
   (ds@(_ : _), "c") -> amount (read ds)
   _ -> Left ("unrecognised discount: " ++ s)
 
-percent :: Int -> Either String Discount
+percent :: Integer -> Either String Discount
 percent n
-  | n >= 1 && n <= 100 = Right (PercentOff n)
+  | n >= 1 && n <= 100 = Right (PercentOff (fromInteger n))
   | otherwise = Left "percentage must be between 1 and 100"
 
-amount :: Int -> Either String Discount
+amount :: Integer -> Either String Discount
 amount n
-  | n >= 1 = Right (AmountOff n)
-  | otherwise = Left "amount must be positive"
+  | n >= 1 && n <= toInteger (maxBound :: Int) = Right (AmountOff (fromInteger n))
+  | otherwise = Left "amount must be positive and fit in Int"
 -- SOLUTION-END
 
 -- - [ ] **k** Apply a discount to a price in cents. A percentage takes off
@@ -366,6 +368,9 @@ main =
     , check "k (tiny)" (Right 3) (priceAfter "50%" 5)
     , check "l" "free" (seatSummary emptySeat)
     , check "m" (Right "held by ann until 10") (outcome (holdSeat "ann" 10 emptySeat))
+    , check "j (oversized percentage)" True (either (const True) (const False) (parseDiscount (show (2 * (toInteger (maxBound :: Int) + 1) + 10) ++ "%")))
+    , check "j (oversized amount)" True (either (const True) (const False) (parseDiscount (show (toInteger (maxBound :: Int) + 1) ++ "c")))
+    , check "j (huge percentage)" True (either (const True) (const False) (parseDiscount (replicate 100 '9' ++ "%")))
     , check "m (already held)" (Left ()) (outcome (holdSeat "bob" 20 heldByAnn))
     , check "m (already booked)" (Left ()) (outcome (holdSeat "bob" 20 bookedByAnn))
     , check "n" (Right "booked by ann") (outcome (bookSeat "ann" emptySeat))

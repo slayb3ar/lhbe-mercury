@@ -31,8 +31,10 @@ import Lhbe.Check
 -- ---------------------------------------------------------------------
 
 -- The String is read as an Int, then one is added, then it is shown again.
--- Without the annotation nothing says which type to read, and the code is
--- ambiguous.
+-- Without the annotation, numeric defaulting selects Integer: it compiles.
+-- In contrast, @show (read s)@ is genuinely ambiguous in a source module:
+-- Read and Show alone cannot select a type. Try both in a scratch module,
+-- not only GHCi (whose extended defaulting rules can differ).
 quantityPlusOne :: String -> String
 quantityPlusOne s = show ((read s :: Int) + 1)
 
@@ -119,7 +121,7 @@ sumOfList s = show (sum (read s :: [Int]))
 -- SOLUTION-END
 
 -- MENTOR: Must-cover: annotations are a way to ask GHC questions. After each answer ask "how could we check the type of that subexpression?" and have them try `:t (read "5" :: Int)` and `:t (read "5")` in GHCi.
--- MENTOR: Ask the learner to remove the annotation from the worked example and read the whole error. Ask "what is GHC telling us it cannot decide?" Do not explain ambiguity further; Set 6 returns to it.
+-- MENTOR: Remove the annotation: numeric defaulting lets show (read s + 1) compile. Then compile f s = show (read s) in a source module: this is ambiguous. Ask which Num constraint enabled the former default, and repair the latter with an annotation.
 -- MENTOR: Exercise b: ask what "2" gives and why it is not "3". Ask what the annotation changes about the answer, not just whether the code compiles.
 -- MENTOR: Exercise d: watch for `read s `div` 2 :: Int` without brackets. Ask what the annotation covers there, and have them check it in GHCi.
 -- MENTOR: Exercises h and i: the annotation changes the answer, not only the type. Ask "what would make you trust an Int here?" and "what is the maximum value of an Int, and how can we find out?"

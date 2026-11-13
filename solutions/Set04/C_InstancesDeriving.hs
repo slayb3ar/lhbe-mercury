@@ -103,11 +103,16 @@ instance Eq Money where
 
 -- - [ ] **g** Write @Show Money@ by hand: whole units, a dot, two digits of
 -- cents, a space, then the currency. @Money USD 1250@ shows as
--- @12.50 usd@ and @Money EUR 5@ as @0.05 eur@. It uses your Show Currency.
+-- @12.50 usd@ and @Money EUR 5@ as @0.05 eur@. Negative cents have
+-- one leading minus: -5 becomes -0.05 usd. Support all Ints, including
+-- minBound: convert to Integer BEFORE taking abs. It uses your Show Currency.
+-- This is a formatting exercise, not a production financial model.
 instance Show Money where
   show (Money currency cents) =
-    show (cents `div` 100) ++ "." ++ pad (cents `mod` 100) ++ " " ++ show currency
+    sign ++ show (magnitude `div` 100) ++ "." ++ pad (magnitude `mod` 100) ++ " " ++ show currency
     where
+      magnitude = abs (toInteger cents)
+      sign = if cents < 0 then "-" else ""
       pad n = if n < 10 then "0" ++ show n else show n
 
 data Invoice = Invoice Int Status
@@ -179,6 +184,10 @@ main =
     , check "f (cents)" False (Money USD 5 == Money USD 6)
     , check "g" "12.50 usd" (show (Money USD 1250))
     , check "g (small)" "0.05 eur" (show (Money EUR 5))
+    , check "g (negative)" "-0.05 usd" (show (Money USD (-5)))
+    , check "g (negative units)" "-1.05 usd" (show (Money USD (-105)))
+    , check "g (zero)" "0.00 usd" (show (Money USD 0))
+    , check "g (minBound)" (let (q, r) = abs (toInteger (minBound :: Int)) `quotRem` 100 in "-" ++ show q ++ "." ++ (if r < 10 then "0" else "") ++ show r ++ " usd") (show (Money USD minBound))
     , check "g (round)" "1.00 gbp" (show (Money GBP 100))
     , check "h" ["Invoice 7 Settled", "Invoice (-7) Pending", "Just (Invoice 1 Failed)"] derivedShows
     , check "i" True (Invoice 1 Pending == Invoice 1 Settled)

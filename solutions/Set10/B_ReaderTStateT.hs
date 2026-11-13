@@ -199,6 +199,9 @@ logApp :: Log -> String -> App ()
 logApp ref msg = liftIO (record ref msg)
 
 -- MENTOR: Order of layers: after exercises e and f, ask the learner to explain, with the two result shapes written out, why a failure loses the state in one stack and keeps it in the other. They should say it in terms of what each layer's run function returns (`Either String (a, s)` versus `(Either String a, s)`).
+-- Pure State discarded by a failing result is not rollback of external
+-- effects. IO, sent messages and database writes already performed remain;
+-- real transactions and compensation require explicit backend mechanisms.
 -- MENTOR: Exercise g: ask which stack gives "all or nothing" for free and what it costs in the other stack. Trap: learners modify first and check second in the ExceptT-over-State stack; the test catches it, so ask them to read the failing result and say why the balance is wrong.
 -- MENTOR: Counting lifts (exercises h, i, k): ask the learner to write the type of each operation (`get`, `tell`, `asks`) and the stack, and count the layers between them. Ask what the compiler's complaint looks like when a lift is missing or extra, and what part of the message tells you which layer it expected.
 -- MENTOR: Exercise j versus k: ask which one they would write in production and why, and what RWST gives up (separate layers cannot be reordered or reused independently). Ask where the result tuple order (result, state, log) comes from.

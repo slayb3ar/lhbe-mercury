@@ -11,8 +11,10 @@ Authoring files are ordinary Haskell modules with a few markers:
   -- MENTOR: <text>                 kept in solutions/, stripped from learner/,
                                     collected into docs/MENTOR_NOTES.md
 
-Run:  python3 tools/build.py        (from anywhere)
+Run: uv run tools/check.py for safe isolated verification.
+Regenerate only in a disposable author copy: uv run tools/build.py --force.
 """
+import argparse
 import re
 import shutil
 import sys
@@ -104,14 +106,19 @@ def lint(path, text, ids):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--force", action="store_true", help="DELETE generated trees; only in disposable maintainer copies")
+    args = parser.parse_args()
+    if not args.force and any(d.exists() for d in (LEARNER, SOL)):
+        parser.error("Refusing to overwrite learner/ or solutions/. Preserve work; use an isolated copy and --force.")
     for d in (LEARNER, SOL):
         if d.exists():
             shutil.rmtree(d)
     shutil.copytree(STATIC, LEARNER)
     modules = []
     mentor_md = ["# Mentor notes (generated from `-- MENTOR:` comments)\n",
-                 "Do not edit by hand. Run `python3 tools/build.py` to regenerate.\n"]
-    progress = ["# Progress\n", "Tick a box when the module's `main` shows all `[x]`.\n"]
+                 "Do not edit by hand. Regenerate only in an isolated author copy with `uv run tools/build.py --force`.\n"]
+    progress = ["# Progress\n", "Three separate gates: automated checks, requested task/code review, mentor mastery. Green tests alone do not imply completion. See ORIENTATION.md and REQUIRED_PATH.md.\n", "| Module | Automated | Task/code review | Mentor mastery |\n| --- | --- | --- | --- |"]
     for path in sorted(AUTH.rglob("*.hs")):
         rel = path.relative_to(AUTH)
         mod = ".".join(rel.with_suffix("").parts)
@@ -127,13 +134,14 @@ def main():
         if is_exercise:
             mentor_md.append(f"\n## {mod}\n")
             mentor_md.extend(f"- {n}" for n in notes) if notes else mentor_md.append("- (no notes yet)")
-            progress.append(f"- [ ] `{mod}` ({len(ids)} exercises)")
+            progress.append(f"| `{mod}` | [ ] | [ ] | [ ] |")
     cabal = [
         "cabal-version: 2.4",
         "name:          lhbe",
         "version:       0.1.0.0",
         "synopsis:      Learn Haskell by Exercises",
         "build-type:    Simple",
+        "tested-with:   GHC ==9.12.4",
         "",
         "library",
         "  hs-source-dirs:   src",
@@ -149,7 +157,7 @@ def main():
         print("BUILD FAILED:")
         print("\n".join("  " + e for e in errors))
         sys.exit(1)
-    n_ex = sum(1 for _ in progress if _.startswith("- [ ]"))
+    n_ex = sum(1 for _ in progress if _.startswith("| `"))
     print(f"ok: {len(modules)} modules ({n_ex} exercise modules) -> learner/, solutions/")
 
 

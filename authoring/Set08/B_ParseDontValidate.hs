@@ -209,7 +209,10 @@ parseContact email phone = case (null email, null phone) of
 ageFromString :: String -> Either String Age
 ageFromString s
   | not (null s) && all isDigit s =
-      maybe (Left "age out of range") Right (parseAge (read s))
+      let n = read s :: Integer
+      in if n <= 150
+           then maybe (Left "age out of range") Right (parseAge (fromInteger n))
+           else Left "age out of range"
   | otherwise = Left "age must be a whole number"
 
 -- - [ ] **k** Parse a whole registration form with your `parseUsername` and
@@ -296,6 +299,8 @@ main =
     , check "k (bad username)" (Left "username must be 3 to 16 letters or digits") (parseRegistration (RawForm "a" "ada@example.com" "36"))
     , check "k (bad email)" (Left "invalid email") (parseRegistration (RawForm "ada99" "nope" "36"))
     , check "k (bad age)" (Left "age must be a whole number") (parseRegistration (RawForm "ada99" "ada@example.com" "x"))
+    , check "k (oversized age)" (Left "age out of range") (ageFromString (show (2 * (toInteger (maxBound :: Int) + 1) + 36)))
+    , check "k (huge age)" (Left "age out of range") (ageFromString (replicate 100 '9'))
     , check "k (age range)" (Left "age out of range") (parseRegistration (RawForm "ada99" "ada@example.com" "200"))
     , check "k (first error wins)" (Left "username must be 3 to 16 letters or digits") (parseRegistration (RawForm "a" "nope" "x"))
     , check "l" True (validateEmail "ada@example.com")

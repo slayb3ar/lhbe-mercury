@@ -68,7 +68,8 @@ safeHead :: [a] -> Maybe a
 safeHead = todo
 
 -- - [ ] **f** Whole-number division with `div` that is total: `Nothing` when
--- the divisor is zero.
+-- the divisor is zero or the mathematical result cannot fit in Int.
+-- In particular, minBound divided by -1 is unrepresentable.
 safeDivide :: Int -> Int -> Maybe Int
 safeDivide = todo
 
@@ -144,6 +145,12 @@ main =
     , check "e (empty)" Nothing (safeHead ([] :: [Int]))
     , check "f" (Just 3) (safeDivide 7 2)
     , check "f (zero)" Nothing (safeDivide 5 0)
+    , check "f (overflow)" Nothing (safeDivide minBound (-1))
+    , check "f (min)" (Just minBound) (safeDivide minBound 1)
+    , check "f (max)" (Just maxBound) (safeDivide maxBound 1)
+    , check "f (negative)" (Just (-4)) (safeDivide (-7) 2)
+    , check "f (negative divisor)" (Just (-4)) (safeDivide 7 (-2))
+    , check "f (both negative)" (Just 3) (safeDivide (-7) (-2))
     , check "f (zero numerator)" (Just 0) (safeDivide 0 5)
     , check "g" (Just Shipped) (nextStatus Pending)
     , check "g (middle)" (Just Delivered) (nextStatus Shipped)

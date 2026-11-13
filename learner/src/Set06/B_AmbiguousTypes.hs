@@ -56,8 +56,10 @@ normalizeAmount = todo
 sumFromText :: String -> Int
 sumFromText = todo
 
--- - [ ] **d** Is the text a whole number? Use `readMaybe` from Text.Read
--- and `isJust`. @"12.5"@ is not a whole number.
+-- - [ ] **d** Is the text a whole number representable as Int?
+-- Parse as Integer and check Int bounds before conversion; readMaybe @Int
+-- alone wraps oversized values. Use `readMaybe @Integer` from Text.Read
+-- and inspect the result with case. @"12.5"@ is not a whole number.
 looksLikeInt :: String -> Bool
 looksLikeInt = todo
 

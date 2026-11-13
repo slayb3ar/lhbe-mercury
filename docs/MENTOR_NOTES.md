@@ -1,6 +1,6 @@
 # Mentor notes (generated from `-- MENTOR:` comments)
 
-Do not edit by hand. Run `python3 tools/build.py` to regenerate.
+Do not edit by hand. Regenerate only in an isolated author copy with `uv run tools/build.py --force`.
 
 
 ## Set00.A_Values
@@ -78,6 +78,7 @@ Do not edit by hand. Run `python3 tools/build.py` to regenerate.
 - Ask "what is the difference between defining an action and running it?" Let the learner find out in GHCi by defining `welcome` and then typing it.
 - Exercise c: expect a type error from `++ qty`. Ask "what is the type of qty?" and "what does ++ want?". Let them find `show` via the error or Hoogle.
 - Exercise k: ask "what is the type of the whole if-expression?" and "what must each branch have in common?" Mirrors Set 0 but now the branches are actions.
+- Manual i/j: run welcome and greetPrinter "Bo". Observe exactly Hello, Ada! and Hello, Bo!, each on its own line. A green main does not assess these tasks.
 - Exercise j: ask the learner to say the type of `greetWith putStrLn` before writing it, then use a typed hole to confirm.
 - Exercise f/l: if the learner tries to write two `say` calls side by side, ask what type that expression would have and where the second result goes.
 
@@ -92,7 +93,7 @@ Do not edit by hand. Run `python3 tools/build.py` to regenerate.
 ## Set02.C_InlineAnnotations
 
 - Must-cover: annotations are a way to ask GHC questions. After each answer ask "how could we check the type of that subexpression?" and have them try `:t (read "5" :: Int)` and `:t (read "5")` in GHCi.
-- Ask the learner to remove the annotation from the worked example and read the whole error. Ask "what is GHC telling us it cannot decide?" Do not explain ambiguity further; Set 6 returns to it.
+- Remove the annotation: numeric defaulting lets show (read s + 1) compile. Then compile f s = show (read s) in a source module: this is ambiguous. Ask which Num constraint enabled the former default, and repair the latter with an annotation.
 - Exercise b: ask what "2" gives and why it is not "3". Ask what the annotation changes about the answer, not just whether the code compiles.
 - Exercise d: watch for `read s `div` 2 :: Int` without brackets. Ask what the annotation covers there, and have them check it in GHCi.
 - Exercises h and i: the annotation changes the answer, not only the type. Ask "what would make you trust an Int here?" and "what is the maximum value of an Int, and how can we find out?"
@@ -252,7 +253,7 @@ Do not edit by hand. Run `python3 tools/build.py` to regenerate.
 
 - Must-cover: what a total function guarantees. Ask "what does the type `String -> Maybe Percent` promise that `String -> Percent` could not?" and "how do we know our parser never crashes? Which inputs did we try?" Check that the empty string and "%" were tried (exercise n).
 - Cardinality: ask the learner to explain, in their own words, why `Bool -> Bool` has 4 values (c, d) and why there cannot be a function from text to Status that is the exact inverse of render (k). Count the Strings versus the Statuses.
-- Exercise n: a learner using `last`, `init` or `read` directly on arbitrary text will hit a crash on "" or on non-digits. Ask them to find the input that breaks it, rather than telling them. The use of `read` is only safe after the digits have been checked: ask why.
+- Exercise n: a learner using `last`, `init` or `read` directly on arbitrary text will hit a crash on "" or on non-digits. Ask them to find the input that breaks it, rather than telling them. The use of `read` here relies on both checked digits and the three-digit length cap; without a cap, parse Integer and validate bounds before converting to Int. Ask why.
 - Exercises i/j/k: ask which direction of the round trip is guaranteed (render, parse) and which is not (parse, render), and what normalization means. Which would we want to test in a real code base?
 - Exercise g: ask what `succ Delivered` does, whether the type system warned us, and what the type of `nextStatus` now tells every caller.
 

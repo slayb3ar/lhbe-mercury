@@ -3,6 +3,7 @@ name:          lhbe
 version:       0.1.0.0
 synopsis:      Learn Haskell by Exercises
 build-type:    Simple
+tested-with:   GHC ==9.12.4
 
 library
   hs-source-dirs:   src
@@ -10,6 +11,7 @@ library
   build-depends:    base >=4.16 && <5, transformers
   exposed-modules:
     Lhbe.Check
+    Lhbe.Parse
     Set00.A_Values
     Set00.B_Functions
     Set00.C_Lists

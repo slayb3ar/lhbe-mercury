@@ -32,6 +32,7 @@ import Data.Char (isDigit)
 import Data.Functor.Identity (Identity (..))
 import Data.IORef
 import Data.List (isPrefixOf)
+import Lhbe.Parse (decimalInt)
 import Lhbe.Check
 
 -- ---------------------------------------------------------------------
@@ -76,9 +77,7 @@ findEmail ref uid = do
   pure (lookup uid emails)
 
 parseInt :: String -> Maybe Int
-parseInt s
-  | not (null s) && all isDigit s = Just (read s)
-  | otherwise = Nothing
+parseInt = decimalInt
 
 funds :: [(String, Int)]
 funds = [("ann", 100), ("bob", 20)]
@@ -113,9 +112,7 @@ saveUser ref name email = do
   pure (if name == "taken" then Left "name taken" else Right (length name + length email))
 
 parseAmount :: String -> Either String Int
-parseAmount s
-  | not (null s) && all isDigit s = Right (read s)
-  | otherwise = Left ("bad amount: " ++ s)
+parseAmount s = maybe (Left ("bad amount: " ++ s)) Right (decimalInt s)
 
 -- ---------------------------------------------------------------------
 -- Worked example (done for you), part 1: MaybeT

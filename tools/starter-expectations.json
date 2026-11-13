@@ -1,0 +1,6817 @@
+{
+  "Set00/A_Values.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "m",
+        ""
+      ],
+      [
+        " ",
+        "n",
+        ""
+      ]
+    ]
+  },
+  "Set00/B_Functions.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (zero)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (negative)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (odd)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (positive)",
+        ""
+      ],
+      [
+        " ",
+        "e (zero)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (swapped)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (zero)",
+        ""
+      ],
+      [
+        " ",
+        "h (-40)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (19)",
+        ""
+      ],
+      [
+        " ",
+        "i (12)",
+        ""
+      ],
+      [
+        " ",
+        "i (20)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (zero)",
+        ""
+      ],
+      [
+        " ",
+        "j (positive)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (3)",
+        ""
+      ],
+      [
+        " ",
+        "k (5)",
+        ""
+      ],
+      [
+        " ",
+        "k (none)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ]
+    ]
+  },
+  "Set00/C_Lists.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (short)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (chars)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (none)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (no)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ]
+    ]
+  },
+  "Set00/D_ReadingErrors.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ]
+    ]
+  },
+  "Set01/A_TypeSignatures.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        "!",
+        "a",
+        "raised an exception: <location> error: [GHC-39999]"
+      ],
+      [
+        "!",
+        "b",
+        "raised an exception: <location> error: [GHC-39999]"
+      ],
+      [
+        "!",
+        "c",
+        "raised an exception: <location> error: [GHC-39999]"
+      ],
+      [
+        "!",
+        "d",
+        "raised an exception: <location> error: [GHC-39999]"
+      ],
+      [
+        "!",
+        "e",
+        "raised an exception: <location> error: [GHC-39999]"
+      ],
+      [
+        "!",
+        "f",
+        "raised an exception: <location> error: [GHC-39999]"
+      ],
+      [
+        "!",
+        "g",
+        "raised an exception: <location> error: [GHC-39999]"
+      ],
+      [
+        "!",
+        "h",
+        "raised an exception: <location> error: [GHC-39999]"
+      ],
+      [
+        "!",
+        "i",
+        "raised an exception: <location> error: [GHC-39999]"
+      ],
+      [
+        "!",
+        "j",
+        "raised an exception: <location> error: [GHC-39999]"
+      ],
+      [
+        "!",
+        "k",
+        "raised an exception: <location> error: [GHC-39999]"
+      ]
+    ]
+  },
+  "Set01/B_TypedHoles.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (zero)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ]
+    ]
+  },
+  "Set01/C_Hoogle.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (negative)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (numbers)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (letter)",
+        ""
+      ],
+      [
+        " ",
+        "h (space)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (swapped)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (nothing)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ]
+    ]
+  },
+  "Set01/D_Map.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (strings)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (strings)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (order)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "l (types)",
+        ""
+      ]
+    ]
+  },
+  "Set01/E_OperatorsAndEta.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (consonant)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (string)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        "x",
+        "i",
+        ""
+      ],
+      [
+        "x",
+        "j",
+        ""
+      ],
+      [
+        "x",
+        "k",
+        ""
+      ],
+      [
+        "x",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "m",
+        ""
+      ]
+    ]
+  },
+  "Set02/A_WholePrograms.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (other name)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (zero)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (edge)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (one)",
+        ""
+      ],
+      [
+        " ",
+        "g (edge)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (zero)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "l (order)",
+        ""
+      ]
+    ]
+  },
+  "Set02/B_ReasoningWithTypes.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (strings)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (strings)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (types)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (types)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (edge)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (numbers)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (false)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (edge)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (edge)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (edge)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (types)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "l (sum)",
+        ""
+      ]
+    ]
+  },
+  "Set02/C_InlineAnnotations.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (zero)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (whole)",
+        ""
+      ],
+      [
+        "!",
+        "c",
+        "expected \"3.0\", but got \"3\""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (even)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (edge)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (different)",
+        ""
+      ],
+      [
+        "!",
+        "h",
+        "raised an exception: Prelude.read: no parse"
+      ],
+      [
+        "!",
+        "i",
+        "expected \"18446744073709551616\", but got \"0\""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (one)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (edge)",
+        ""
+      ]
+    ]
+  },
+  "Set02/D_DoBasics.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (boundary)",
+        ""
+      ],
+      [
+        " ",
+        "g (minor)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ]
+    ]
+  },
+  "Set02/E_Maybe.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (edge)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (one)",
+        ""
+      ],
+      [
+        " ",
+        "b (edge)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (zero)",
+        ""
+      ],
+      [
+        " ",
+        "c (negative)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (unknown)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (unknown)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (unknown)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (unknown)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (empty)",
+        ""
+      ],
+      [
+        " ",
+        "h (unknown first)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (second unknown)",
+        ""
+      ],
+      [
+        " ",
+        "i (first unknown)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (edge)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (max)",
+        ""
+      ],
+      [
+        " ",
+        "k (overflow)",
+        ""
+      ],
+      [
+        " ",
+        "k (leading zeros)",
+        ""
+      ],
+      [
+        " ",
+        "k (empty)",
+        ""
+      ],
+      [
+        " ",
+        "k (letters)",
+        ""
+      ],
+      [
+        " ",
+        "k (negative)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "l (unknown item)",
+        ""
+      ],
+      [
+        " ",
+        "l (bad quantity)",
+        ""
+      ],
+      [
+        " ",
+        "l (empty quantity)",
+        ""
+      ]
+    ]
+  },
+  "Set03/A_Enums.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (cancelled)",
+        ""
+      ],
+      [
+        " ",
+        "a (placed)",
+        ""
+      ],
+      [
+        " ",
+        "a (shipped)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (bank)",
+        ""
+      ],
+      [
+        " ",
+        "f (cash)",
+        ""
+      ],
+      [
+        " ",
+        "f (not cancelled)",
+        ""
+      ],
+      [
+        " ",
+        "f (shipped cash)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (edge)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (edge)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (all)",
+        ""
+      ],
+      [
+        " ",
+        "j (case)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ]
+    ]
+  },
+  "Set03/B_ProductsAndSums.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (rect)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (not square)",
+        ""
+      ],
+      [
+        " ",
+        "b (circle)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (rect)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (zero)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (edge)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (phone)",
+        ""
+      ],
+      [
+        " ",
+        "g (none)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (phone)",
+        ""
+      ],
+      [
+        " ",
+        "h (none)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (edge)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (transfer)",
+        ""
+      ],
+      [
+        " ",
+        "j (cash)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "m",
+        ""
+      ],
+      [
+        " ",
+        "m (missing)",
+        ""
+      ],
+      [
+        " ",
+        "m (first match)",
+        ""
+      ]
+    ]
+  },
+  "Set03/C_CaseAndGuards.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (zero)",
+        ""
+      ],
+      [
+        " ",
+        "a (14)",
+        ""
+      ],
+      [
+        " ",
+        "a (15)",
+        ""
+      ],
+      [
+        " ",
+        "a (24)",
+        ""
+      ],
+      [
+        " ",
+        "a (25)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (10)",
+        ""
+      ],
+      [
+        " ",
+        "b (99)",
+        ""
+      ],
+      [
+        " ",
+        "b (100)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (5)",
+        ""
+      ],
+      [
+        " ",
+        "c (17)",
+        ""
+      ],
+      [
+        " ",
+        "c (18)",
+        ""
+      ],
+      [
+        " ",
+        "c (64)",
+        ""
+      ],
+      [
+        " ",
+        "c (65)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (none)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (staff)",
+        ""
+      ],
+      [
+        " ",
+        "f (regular small)",
+        ""
+      ],
+      [
+        " ",
+        "f (regular large)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (zero)",
+        ""
+      ],
+      [
+        " ",
+        "g (negative)",
+        ""
+      ],
+      [
+        " ",
+        "g (low)",
+        ""
+      ],
+      [
+        " ",
+        "g (ok)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (no discount)",
+        ""
+      ],
+      [
+        " ",
+        "h (big)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (capped)",
+        ""
+      ],
+      [
+        " ",
+        "i (exact)",
+        ""
+      ],
+      [
+        "x",
+        "j",
+        ""
+      ],
+      [
+        "x",
+        "j (medium)",
+        ""
+      ],
+      [
+        "x",
+        "j (10)",
+        ""
+      ],
+      [
+        "!",
+        "j (large)",
+        "expected \"large\", but got \"medium\""
+      ],
+      [
+        "!",
+        "j (100)",
+        "expected \"large\", but got \"medium\""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (created)",
+        ""
+      ],
+      [
+        " ",
+        "k (missing)",
+        ""
+      ],
+      [
+        " ",
+        "k (other)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "l (international)",
+        ""
+      ],
+      [
+        " ",
+        "l (heavy)",
+        ""
+      ]
+    ]
+  },
+  "Set03/D_IO.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (edge)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (silent)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (enough)",
+        ""
+      ],
+      [
+        " ",
+        "d (boundary)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (some)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (empty)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (zero)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (edge)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (no)",
+        ""
+      ],
+      [
+        " ",
+        "k (other)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "l (cancelled)",
+        ""
+      ],
+      [
+        " ",
+        "l (empty)",
+        ""
+      ]
+    ]
+  },
+  "Set04/A_ImportsExports.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (edge)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (edge)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (digits)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (missing)",
+        ""
+      ],
+      [
+        " ",
+        "e (empty)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (all spaces)",
+        ""
+      ],
+      [
+        " ",
+        "h (inner kept)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (empty name)",
+        ""
+      ],
+      [
+        " ",
+        "k (negative)",
+        ""
+      ],
+      [
+        " ",
+        "k (zero ok)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ]
+    ]
+  },
+  "Set04/B_Typeclasses.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (plans)",
+        ""
+      ],
+      [
+        " ",
+        "a (empty)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (strict)",
+        ""
+      ],
+      [
+        " ",
+        "b (plans)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (differ)",
+        ""
+      ],
+      [
+        " ",
+        "e (empty)",
+        ""
+      ],
+      [
+        " ",
+        "e (last differs)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (empty)",
+        ""
+      ],
+      [
+        " ",
+        "f (plans)",
+        ""
+      ],
+      [
+        " ",
+        "f (strings)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (reverse)",
+        ""
+      ],
+      [
+        " ",
+        "g (equal)",
+        ""
+      ],
+      [
+        " ",
+        "g (items)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (plan)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (item)",
+        ""
+      ],
+      [
+        "x",
+        "j",
+        ""
+      ],
+      [
+        "x",
+        "j (first bigger)",
+        ""
+      ],
+      [
+        "x",
+        "j (plans)",
+        ""
+      ],
+      [
+        "x",
+        "j (strings)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (stable)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ]
+    ]
+  },
+  "Set04/C_InstancesDeriving.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (all)",
+        ""
+      ],
+      [
+        " ",
+        "a (list)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (differ)",
+        ""
+      ],
+      [
+        " ",
+        "b (show)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (middle)",
+        ""
+      ],
+      [
+        " ",
+        "c (max)",
+        ""
+      ],
+      [
+        " ",
+        "c (eq)",
+        ""
+      ],
+      [
+        " ",
+        "c (show)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (reverse)",
+        ""
+      ],
+      [
+        " ",
+        "e (equal)",
+        ""
+      ],
+      [
+        " ",
+        "e (max)",
+        ""
+      ],
+      [
+        " ",
+        "e (sort)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (currency)",
+        ""
+      ],
+      [
+        " ",
+        "f (cents)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (small)",
+        ""
+      ],
+      [
+        " ",
+        "g (negative)",
+        ""
+      ],
+      [
+        " ",
+        "g (negative units)",
+        ""
+      ],
+      [
+        " ",
+        "g (zero)",
+        ""
+      ],
+      [
+        " ",
+        "g (minBound)",
+        ""
+      ],
+      [
+        " ",
+        "g (round)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (differ)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (none)",
+        ""
+      ],
+      [
+        " ",
+        "j (invoices)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (same number)",
+        ""
+      ],
+      [
+        " ",
+        "k (max)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ]
+    ]
+  },
+  "Set04/D_NumHierarchy.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (zero)",
+        ""
+      ],
+      [
+        " ",
+        "a (over 100)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (rounding)",
+        ""
+      ],
+      [
+        " ",
+        "b (zero)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (three)",
+        ""
+      ],
+      [
+        " ",
+        "c (empty)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (empty)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (zero)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (rounds up)",
+        ""
+      ],
+      [
+        " ",
+        "f (rounds down)",
+        ""
+      ],
+      [
+        " ",
+        "f (zero)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (small)",
+        ""
+      ],
+      [
+        " ",
+        "h (negative)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (double)",
+        ""
+      ],
+      [
+        " ",
+        "i (empty)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (float)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (not)",
+        ""
+      ],
+      [
+        " ",
+        "k (big)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "l (zero)",
+        ""
+      ],
+      [
+        " ",
+        "l (big)",
+        ""
+      ],
+      [
+        " ",
+        "m",
+        ""
+      ],
+      [
+        " ",
+        "n",
+        ""
+      ]
+    ]
+  },
+  "Set04/E_RedundantConstraints.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        "x",
+        "a",
+        ""
+      ],
+      [
+        "x",
+        "a (empty)",
+        ""
+      ],
+      [
+        "x",
+        "b",
+        ""
+      ],
+      [
+        "x",
+        "b (missing)",
+        ""
+      ],
+      [
+        "x",
+        "c",
+        ""
+      ],
+      [
+        "x",
+        "c (less)",
+        ""
+      ],
+      [
+        "x",
+        "c (strings)",
+        ""
+      ],
+      [
+        "!",
+        "d",
+        "raised an exception: <location> error: [GHC-39999]"
+      ],
+      [
+        "x",
+        "d (int)",
+        ""
+      ],
+      [
+        "!",
+        "e",
+        "raised an exception: <location> error: [GHC-39999]"
+      ],
+      [
+        "!",
+        "e (not first)",
+        "raised an exception: <location> error: [GHC-39999]"
+      ],
+      [
+        "!",
+        "e (empty)",
+        "raised an exception: <location> error: [GHC-39999]"
+      ],
+      [
+        "x",
+        "f",
+        ""
+      ],
+      [
+        "x",
+        "f (strings)",
+        ""
+      ],
+      [
+        "x",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        "x",
+        "j",
+        ""
+      ],
+      [
+        "!",
+        "k",
+        "raised an exception: <location> error: [GHC-39999]"
+      ],
+      [
+        "x",
+        "k (empty)",
+        ""
+      ],
+      [
+        "!",
+        "k (strings)",
+        "raised an exception: <location> error: [GHC-39999]"
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ]
+    ]
+  },
+  "Set05/A_Records.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (empty)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (none)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (empty)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        "x",
+        "d (original)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (rounds down)",
+        ""
+      ],
+      [
+        " ",
+        "g (zero)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (exact)",
+        ""
+      ],
+      [
+        " ",
+        "h (too much)",
+        ""
+      ],
+      [
+        " ",
+        "h (frozen)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (other)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (empty)",
+        ""
+      ],
+      [
+        " ",
+        "j (single)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (no match)",
+        ""
+      ],
+      [
+        " ",
+        "k (two)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "m",
+        ""
+      ]
+    ]
+  },
+  "Set05/B_Extensions.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (paid)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (other)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (empty)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (none)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (paid)",
+        ""
+      ],
+      [
+        " ",
+        "i (open)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (boundary)",
+        ""
+      ],
+      [
+        " ",
+        "j (upper)",
+        ""
+      ],
+      [
+        " ",
+        "j (large)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ]
+    ]
+  },
+  "Set05/C_DollarAndDot.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        "x",
+        "a",
+        ""
+      ],
+      [
+        "x",
+        "a (empty)",
+        ""
+      ],
+      [
+        "x",
+        "b",
+        ""
+      ],
+      [
+        "x",
+        "b (order)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (empty)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (uneven)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (empty)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (short)",
+        ""
+      ],
+      [
+        " ",
+        "h (boundary)",
+        ""
+      ],
+      [
+        "x",
+        "i",
+        ""
+      ],
+      [
+        "x",
+        "i (none)",
+        ""
+      ],
+      [
+        "x",
+        "j",
+        ""
+      ],
+      [
+        "x",
+        "j (strings)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (empty)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "l (order)",
+        ""
+      ],
+      [
+        " ",
+        "l (empty)",
+        ""
+      ],
+      [
+        " ",
+        "m",
+        ""
+      ],
+      [
+        " ",
+        "m (zero)",
+        ""
+      ]
+    ]
+  },
+  "Set06/A_Either.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (zero)",
+        ""
+      ],
+      [
+        " ",
+        "a (max)",
+        ""
+      ],
+      [
+        " ",
+        "a (too high)",
+        ""
+      ],
+      [
+        " ",
+        "a (negative)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (empty)",
+        ""
+      ],
+      [
+        " ",
+        "b (spaces)",
+        ""
+      ],
+      [
+        " ",
+        "b (unchanged)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (all)",
+        ""
+      ],
+      [
+        " ",
+        "c (too much)",
+        ""
+      ],
+      [
+        " ",
+        "c (zero)",
+        ""
+      ],
+      [
+        " ",
+        "c (negative)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (invalid)",
+        ""
+      ],
+      [
+        " ",
+        "d (limit)",
+        ""
+      ],
+      [
+        " ",
+        "d (unknown)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (failure)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (other failure)",
+        ""
+      ],
+      [
+        " ",
+        "f (success)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (nothing)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (missing)",
+        ""
+      ],
+      [
+        " ",
+        "h (no accounts)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (left)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (name)",
+        ""
+      ],
+      [
+        " ",
+        "j (age)",
+        ""
+      ],
+      [
+        " ",
+        "j (both)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (source fails)",
+        ""
+      ],
+      [
+        " ",
+        "k (zero)",
+        ""
+      ],
+      [
+        " ",
+        "k (destination fails)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "l (first failure)",
+        ""
+      ],
+      [
+        " ",
+        "l (empty)",
+        ""
+      ],
+      [
+        " ",
+        "m",
+        ""
+      ],
+      [
+        " ",
+        "m (all right)",
+        ""
+      ],
+      [
+        " ",
+        "m (empty)",
+        ""
+      ]
+    ]
+  },
+  "Set06/B_AmbiguousTypes.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (whole)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (small)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (empty)",
+        ""
+      ],
+      [
+        " ",
+        "c (negative)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (decimal)",
+        ""
+      ],
+      [
+        " ",
+        "d (word)",
+        ""
+      ],
+      [
+        " ",
+        "d (empty)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (decimal)",
+        ""
+      ],
+      [
+        " ",
+        "e (word)",
+        ""
+      ],
+      [
+        " ",
+        "e (empty)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (whole)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (small)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (single)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (leading zeros)",
+        ""
+      ],
+      [
+        " ",
+        "k (negative)",
+        ""
+      ],
+      [
+        " ",
+        "k (zero)",
+        ""
+      ]
+    ]
+  },
+  "Set06/C_SemigroupMonoid.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (empty)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (empty)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (first missing)",
+        ""
+      ],
+      [
+        " ",
+        "c (second missing)",
+        ""
+      ],
+      [
+        " ",
+        "c (both missing)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (customer first)",
+        ""
+      ],
+      [
+        " ",
+        "d (larger first)",
+        ""
+      ],
+      [
+        " ",
+        "d (equal)",
+        ""
+      ],
+      [
+        " ",
+        "d (sorted)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (other way)",
+        ""
+      ],
+      [
+        " ",
+        "e (mconcat)",
+        ""
+      ],
+      [
+        " ",
+        "e (left identity)",
+        ""
+      ],
+      [
+        " ",
+        "e (right identity, negative)",
+        ""
+      ],
+      [
+        " ",
+        "e (empty)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (none)",
+        ""
+      ],
+      [
+        " ",
+        "f (empty)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (zero)",
+        ""
+      ],
+      [
+        " ",
+        "g (empty)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (empty)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (mempty)",
+        ""
+      ],
+      [
+        " ",
+        "j (identity)",
+        ""
+      ],
+      [
+        " ",
+        "j (mconcat)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (empty)",
+        ""
+      ],
+      [
+        " ",
+        "k (single)",
+        ""
+      ],
+      [
+        " ",
+        "k (not average of averages)",
+        ""
+      ]
+    ]
+  },
+  "Set06/D_OverloadedStrings.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (other)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (already lower)",
+        ""
+      ],
+      [
+        " ",
+        "c (mixed)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (literal at call site)",
+        ""
+      ],
+      [
+        " ",
+        "d (other)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (currency)",
+        ""
+      ],
+      [
+        " ",
+        "e (string)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (staging)",
+        ""
+      ],
+      [
+        " ",
+        "g (other)",
+        ""
+      ],
+      [
+        " ",
+        "g (empty)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (missing)",
+        ""
+      ],
+      [
+        " ",
+        "i (empty)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ]
+    ]
+  },
+  "Set06/E_ParsingRoundTrip.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (empty)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (zero)",
+        ""
+      ],
+      [
+        " ",
+        "f (overflow)",
+        ""
+      ],
+      [
+        " ",
+        "f (min)",
+        ""
+      ],
+      [
+        " ",
+        "f (max)",
+        ""
+      ],
+      [
+        " ",
+        "f (negative)",
+        ""
+      ],
+      [
+        " ",
+        "f (negative divisor)",
+        ""
+      ],
+      [
+        " ",
+        "f (both negative)",
+        ""
+      ],
+      [
+        " ",
+        "f (zero numerator)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (middle)",
+        ""
+      ],
+      [
+        " ",
+        "g (last)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (capital)",
+        ""
+      ],
+      [
+        " ",
+        "i (upper)",
+        ""
+      ],
+      [
+        " ",
+        "i (unknown)",
+        ""
+      ],
+      [
+        " ",
+        "i (empty)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (all)",
+        ""
+      ],
+      [
+        " ",
+        "j (broken parser)",
+        ""
+      ],
+      [
+        " ",
+        "j (broken parser, other value)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "l (already canonical)",
+        ""
+      ],
+      [
+        " ",
+        "l (unknown)",
+        ""
+      ],
+      [
+        " ",
+        "l (twice)",
+        ""
+      ],
+      [
+        " ",
+        "m",
+        ""
+      ],
+      [
+        " ",
+        "m (zero)",
+        ""
+      ],
+      [
+        " ",
+        "n",
+        ""
+      ],
+      [
+        " ",
+        "n (zero)",
+        ""
+      ],
+      [
+        " ",
+        "n (hundred)",
+        ""
+      ],
+      [
+        " ",
+        "n (too big)",
+        ""
+      ],
+      [
+        " ",
+        "n (only sign)",
+        ""
+      ],
+      [
+        " ",
+        "n (empty)",
+        ""
+      ],
+      [
+        " ",
+        "n (no sign)",
+        ""
+      ],
+      [
+        " ",
+        "n (not digits)",
+        ""
+      ],
+      [
+        " ",
+        "n (negative)",
+        ""
+      ],
+      [
+        " ",
+        "n (round trip)",
+        ""
+      ]
+    ]
+  },
+  "Set07/A_Foldable.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (maybe)",
+        ""
+      ],
+      [
+        " ",
+        "a (nothing)",
+        ""
+      ],
+      [
+        " ",
+        "a (tree)",
+        ""
+      ],
+      [
+        " ",
+        "a (pair)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (none)",
+        ""
+      ],
+      [
+        " ",
+        "b (tree)",
+        ""
+      ],
+      [
+        " ",
+        "b (tree, none)",
+        ""
+      ],
+      [
+        " ",
+        "b (empty)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (empty list)",
+        ""
+      ],
+      [
+        " ",
+        "c (nothing)",
+        ""
+      ],
+      [
+        " ",
+        "c (tree)",
+        ""
+      ],
+      [
+        " ",
+        "c (empty tree)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (empty)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (tree)",
+        ""
+      ],
+      [
+        " ",
+        "e (nothing)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (tree)",
+        ""
+      ],
+      [
+        " ",
+        "f (empty)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (tree)",
+        ""
+      ],
+      [
+        " ",
+        "g (just)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (tree)",
+        ""
+      ],
+      [
+        " ",
+        "h (empty)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (none)",
+        ""
+      ],
+      [
+        " ",
+        "i (empty)",
+        ""
+      ],
+      [
+        " ",
+        "i (stops early)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (empty)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "l (no tip)",
+        ""
+      ],
+      [
+        " ",
+        "l (empty)",
+        ""
+      ],
+      [
+        " ",
+        "l (maximum)",
+        ""
+      ],
+      [
+        " ",
+        "m",
+        ""
+      ],
+      [
+        " ",
+        "m (tree)",
+        ""
+      ],
+      [
+        " ",
+        "m (empty)",
+        ""
+      ]
+    ]
+  },
+  "Set07/B_NonStrict.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (far)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (no overflow)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (exact)",
+        ""
+      ],
+      [
+        " ",
+        "d (cut)",
+        ""
+      ],
+      [
+        " ",
+        "d (empty)",
+        ""
+      ],
+      [
+        " ",
+        "d (zero)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (empty)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (one worker)",
+        ""
+      ],
+      [
+        " ",
+        "f (no workers)",
+        ""
+      ],
+      [
+        " ",
+        "f (no orders)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (none)",
+        ""
+      ],
+      [
+        " ",
+        "g (empty)",
+        ""
+      ],
+      [
+        " ",
+        "g (first wins)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (finite)",
+        ""
+      ],
+      [
+        " ",
+        "h (empty)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (true, false)",
+        ""
+      ],
+      [
+        " ",
+        "i (true, true)",
+        ""
+      ],
+      [
+        " ",
+        "i (false, true)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (four)",
+        ""
+      ],
+      [
+        " ",
+        "j (three)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ]
+    ]
+  },
+  "Set07/C_Kinds.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (strings)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (maybe)",
+        ""
+      ],
+      [
+        " ",
+        "j (empty)",
+        ""
+      ]
+    ]
+  },
+  "Set07/D_Functor.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (nothing)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (missing)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (empty)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (left)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (order)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (empty)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (type change)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (failure)",
+        ""
+      ],
+      [
+        " ",
+        "i (type change)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (empty)",
+        ""
+      ],
+      [
+        " ",
+        "j (type change)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (id kept)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "l (list)",
+        ""
+      ],
+      [
+        " ",
+        "l (nothing)",
+        ""
+      ],
+      [
+        " ",
+        "l (counted)",
+        ""
+      ]
+    ]
+  },
+  "Set08/A_Applicative.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        "x",
+        "worked example",
+        ""
+      ],
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (first missing)",
+        ""
+      ],
+      [
+        " ",
+        "a (second missing)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (empty name)",
+        ""
+      ],
+      [
+        " ",
+        "b (bad age)",
+        ""
+      ],
+      [
+        " ",
+        "b (empty age)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (bad flag)",
+        ""
+      ],
+      [
+        " ",
+        "c (bad port)",
+        ""
+      ],
+      [
+        " ",
+        "c (empty host)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (bad age)",
+        ""
+      ],
+      [
+        " ",
+        "d (both bad)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (no sizes)",
+        ""
+      ],
+      [
+        " ",
+        "e (no drinks)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (bad name)",
+        ""
+      ],
+      [
+        " ",
+        "h (Maybe)",
+        ""
+      ],
+      [
+        " ",
+        "h (Nothing)",
+        ""
+      ],
+      [
+        " ",
+        "h (Either)",
+        ""
+      ],
+      [
+        " ",
+        "h (list)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (bad)",
+        ""
+      ],
+      [
+        " ",
+        "i (absent)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (failure)",
+        ""
+      ],
+      [
+        " ",
+        "k (pure)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (left failure)",
+        ""
+      ],
+      [
+        " ",
+        "k (right failure)",
+        ""
+      ],
+      [
+        " ",
+        "k (both)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "l (one bad)",
+        ""
+      ],
+      [
+        " ",
+        "l (both bad)",
+        ""
+      ],
+      [
+        " ",
+        "m",
+        ""
+      ],
+      [
+        " ",
+        "m (one bad)",
+        ""
+      ],
+      [
+        " ",
+        "m (empty)",
+        ""
+      ],
+      [
+        " ",
+        "m (Either)",
+        ""
+      ],
+      [
+        " ",
+        "m (list)",
+        ""
+      ],
+      [
+        " ",
+        "n",
+        ""
+      ],
+      [
+        " ",
+        "n (one bad)",
+        ""
+      ],
+      [
+        " ",
+        "n (empty)",
+        ""
+      ]
+    ]
+  },
+  "Set08/B_ParseDontValidate.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        "x",
+        "worked example",
+        ""
+      ],
+      [
+        "x",
+        "worked example (zero)",
+        ""
+      ],
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (zero)",
+        ""
+      ],
+      [
+        " ",
+        "a (150)",
+        ""
+      ],
+      [
+        " ",
+        "a (negative)",
+        ""
+      ],
+      [
+        " ",
+        "a (too old)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (single)",
+        ""
+      ],
+      [
+        " ",
+        "b (empty)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (single)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (single)",
+        ""
+      ],
+      [
+        " ",
+        "d (first largest)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (no at)",
+        ""
+      ],
+      [
+        " ",
+        "e (no local)",
+        ""
+      ],
+      [
+        " ",
+        "e (no domain)",
+        ""
+      ],
+      [
+        " ",
+        "e (two ats)",
+        ""
+      ],
+      [
+        " ",
+        "e (empty)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (normalised)",
+        ""
+      ],
+      [
+        " ",
+        "f (trim before length)",
+        ""
+      ],
+      [
+        " ",
+        "f (too long)",
+        ""
+      ],
+      [
+        " ",
+        "f (longest)",
+        ""
+      ],
+      [
+        " ",
+        "f (inner space)",
+        ""
+      ],
+      [
+        " ",
+        "f (symbol)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (member)",
+        ""
+      ],
+      [
+        " ",
+        "g (guest)",
+        ""
+      ],
+      [
+        " ",
+        "g (unknown)",
+        ""
+      ],
+      [
+        " ",
+        "g (case)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (member)",
+        ""
+      ],
+      [
+        " ",
+        "h (guest)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (dash)",
+        ""
+      ],
+      [
+        " ",
+        "i (short)",
+        ""
+      ],
+      [
+        " ",
+        "i (long)",
+        ""
+      ],
+      [
+        " ",
+        "i (longest)",
+        ""
+      ],
+      [
+        " ",
+        "i (empty)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (phone only)",
+        ""
+      ],
+      [
+        " ",
+        "j (both)",
+        ""
+      ],
+      [
+        " ",
+        "j (neither)",
+        ""
+      ],
+      [
+        " ",
+        "j (bad email)",
+        ""
+      ],
+      [
+        " ",
+        "j (bad phone)",
+        ""
+      ],
+      [
+        " ",
+        "j (phone only, bad)",
+        ""
+      ],
+      [
+        " ",
+        "j (both bad)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (bad username)",
+        ""
+      ],
+      [
+        " ",
+        "k (bad email)",
+        ""
+      ],
+      [
+        " ",
+        "k (bad age)",
+        ""
+      ],
+      [
+        "x",
+        "k (oversized age)",
+        ""
+      ],
+      [
+        "x",
+        "k (huge age)",
+        ""
+      ],
+      [
+        " ",
+        "k (age range)",
+        ""
+      ],
+      [
+        " ",
+        "k (first error wins)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "l (bad)",
+        ""
+      ]
+    ]
+  },
+  "Set08/C_ModelingTheRealWorld.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        "x",
+        "worked example",
+        ""
+      ],
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (status)",
+        ""
+      ],
+      [
+        " ",
+        "a (tracking)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (status)",
+        ""
+      ],
+      [
+        " ",
+        "b (tracking)",
+        ""
+      ],
+      [
+        " ",
+        "b (payment)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (status)",
+        ""
+      ],
+      [
+        " ",
+        "c (rest looks like paid)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (shipped)",
+        ""
+      ],
+      [
+        " ",
+        "e (cancelled)",
+        ""
+      ],
+      [
+        " ",
+        "e (always legal)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (pending with tracking)",
+        ""
+      ],
+      [
+        " ",
+        "f (shipped without tracking)",
+        ""
+      ],
+      [
+        " ",
+        "f (typo)",
+        ""
+      ],
+      [
+        " ",
+        "f (cancelled with payment)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (already paid)",
+        ""
+      ],
+      [
+        " ",
+        "g (cancelled)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (pending)",
+        ""
+      ],
+      [
+        " ",
+        "h (shipped)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (paid)",
+        ""
+      ],
+      [
+        " ",
+        "i (shipped)",
+        ""
+      ],
+      [
+        " ",
+        "i (delivered)",
+        ""
+      ],
+      [
+        " ",
+        "i (already cancelled)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (100%)",
+        ""
+      ],
+      [
+        " ",
+        "j (bad numbers)",
+        ""
+      ],
+      [
+        " ",
+        "j (bad shape)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (amount)",
+        ""
+      ],
+      [
+        " ",
+        "k (amount too big)",
+        ""
+      ],
+      [
+        " ",
+        "k (free shipping)",
+        ""
+      ],
+      [
+        " ",
+        "k (100%)",
+        ""
+      ],
+      [
+        " ",
+        "k (rounds down)",
+        ""
+      ],
+      [
+        " ",
+        "k (tiny)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "m",
+        ""
+      ],
+      [
+        " ",
+        "j (oversized percentage)",
+        ""
+      ],
+      [
+        " ",
+        "j (oversized amount)",
+        ""
+      ],
+      [
+        " ",
+        "j (huge percentage)",
+        ""
+      ],
+      [
+        " ",
+        "m (already held)",
+        ""
+      ],
+      [
+        " ",
+        "m (already booked)",
+        ""
+      ],
+      [
+        " ",
+        "n",
+        ""
+      ],
+      [
+        " ",
+        "n (holder books)",
+        ""
+      ],
+      [
+        " ",
+        "n (someone else)",
+        ""
+      ],
+      [
+        " ",
+        "n (already booked)",
+        ""
+      ],
+      [
+        " ",
+        "n (same customer again)",
+        ""
+      ]
+    ]
+  },
+  "Set09/A_Monad.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        "x",
+        "worked example",
+        ""
+      ],
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (not a number)",
+        ""
+      ],
+      [
+        " ",
+        "a (missing)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (first zero)",
+        ""
+      ],
+      [
+        " ",
+        "b (second zero)",
+        ""
+      ],
+      [
+        " ",
+        "b (rounding)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (cat)",
+        ""
+      ],
+      [
+        " ",
+        "c (no manager)",
+        ""
+      ],
+      [
+        " ",
+        "c (manager without email)",
+        ""
+      ],
+      [
+        " ",
+        "c (unknown)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (top is manager)",
+        ""
+      ],
+      [
+        " ",
+        "d (no skip level)",
+        ""
+      ],
+      [
+        " ",
+        "d (unknown)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (not a number)",
+        ""
+      ],
+      [
+        " ",
+        "e (zero)",
+        ""
+      ],
+      [
+        " ",
+        "e (too big)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (not positive)",
+        ""
+      ],
+      [
+        " ",
+        "f (insufficient)",
+        ""
+      ],
+      [
+        " ",
+        "f (exact)",
+        ""
+      ],
+      [
+        " ",
+        "f (order of checks)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (odd)",
+        ""
+      ],
+      [
+        " ",
+        "g (one)",
+        ""
+      ],
+      [
+        " ",
+        "g (two)",
+        ""
+      ],
+      [
+        " ",
+        "g (zero)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (first try)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (nothing)",
+        ""
+      ],
+      [
+        " ",
+        "j (function fails)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (function fails)",
+        ""
+      ],
+      [
+        " ",
+        "k (left)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "l (empty)",
+        ""
+      ],
+      [
+        " ",
+        "l (function gives none)",
+        ""
+      ],
+      [
+        " ",
+        "m",
+        ""
+      ],
+      [
+        " ",
+        "m (stops at failure)",
+        ""
+      ],
+      [
+        " ",
+        "m (empty)",
+        ""
+      ],
+      [
+        " ",
+        "m (first error)",
+        ""
+      ],
+      [
+        " ",
+        "n",
+        ""
+      ],
+      [
+        " ",
+        "n (inner nothing)",
+        ""
+      ],
+      [
+        " ",
+        "n (outer nothing)",
+        ""
+      ],
+      [
+        " ",
+        "n (list)",
+        ""
+      ],
+      [
+        " ",
+        "n (either)",
+        ""
+      ]
+    ]
+  },
+  "Set09/B_DoDesugaring.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        "x",
+        "worked example",
+        ""
+      ],
+      [
+        "x",
+        "worked example (result)",
+        ""
+      ],
+      [
+        "x",
+        "worked example (missing)",
+        ""
+      ],
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (missing second)",
+        ""
+      ],
+      [
+        " ",
+        "a (missing first)",
+        ""
+      ],
+      [
+        " ",
+        "a (not a number)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (no scheme)",
+        ""
+      ],
+      [
+        " ",
+        "b (bad port)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (not positive)",
+        ""
+      ],
+      [
+        " ",
+        "c (insufficient)",
+        ""
+      ],
+      [
+        " ",
+        "c (order of checks)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (missing)",
+        ""
+      ],
+      [
+        " ",
+        "d (matches original)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (empty range)",
+        ""
+      ],
+      [
+        " ",
+        "e (equal)",
+        ""
+      ],
+      [
+        " ",
+        "e (first bad)",
+        ""
+      ],
+      [
+        " ",
+        "e (second bad)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (empty)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        "x",
+        "g (original)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (no manager)",
+        ""
+      ],
+      [
+        " ",
+        "h (no email)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (not a number)",
+        ""
+      ],
+      [
+        " ",
+        "i (not positive)",
+        ""
+      ],
+      [
+        " ",
+        "i (insufficient)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (all nothing)",
+        ""
+      ],
+      [
+        " ",
+        "j (empty)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (exactly two)",
+        ""
+      ],
+      [
+        " ",
+        "k (one)",
+        ""
+      ],
+      [
+        " ",
+        "k (empty)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "l (one)",
+        ""
+      ],
+      [
+        " ",
+        "l (empty)",
+        ""
+      ]
+    ]
+  },
+  "Set09/C_Hierarchy.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        "x",
+        "worked example",
+        ""
+      ],
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (err)",
+        ""
+      ],
+      [
+        " ",
+        "a (identity)",
+        ""
+      ],
+      [
+        " ",
+        "b (pure)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (function err)",
+        ""
+      ],
+      [
+        " ",
+        "b (argument err)",
+        ""
+      ],
+      [
+        " ",
+        "b (both err)",
+        ""
+      ],
+      [
+        " ",
+        "b (with <$>)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (err)",
+        ""
+      ],
+      [
+        " ",
+        "c (function fails)",
+        ""
+      ],
+      [
+        " ",
+        "c (left identity)",
+        ""
+      ],
+      [
+        " ",
+        "c (right identity)",
+        ""
+      ],
+      [
+        " ",
+        "c (do block)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (nothing)",
+        ""
+      ],
+      [
+        " ",
+        "d (list)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (function nothing)",
+        ""
+      ],
+      [
+        " ",
+        "e (argument nothing)",
+        ""
+      ],
+      [
+        " ",
+        "e (list order)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (nothing)",
+        ""
+      ],
+      [
+        " ",
+        "f (list)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (middle missing)",
+        ""
+      ],
+      [
+        " ",
+        "g (either)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (false)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (false)",
+        ""
+      ],
+      [
+        " ",
+        "i (Maybe)",
+        ""
+      ],
+      [
+        " ",
+        "i (Nothing condition)",
+        ""
+      ],
+      [
+        " ",
+        "i (list)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "l (first fails)",
+        ""
+      ],
+      [
+        " ",
+        "l (function fails)",
+        ""
+      ]
+    ]
+  },
+  "Set09/D_ReaderWriterState.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        "x",
+        "worked example",
+        ""
+      ],
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (other config)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (not visible after)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "d (pure)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (return)",
+        ""
+      ],
+      [
+        " ",
+        "e (do block order)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (order)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (three)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "i (pure)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (three)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (then)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (put)",
+        ""
+      ],
+      [
+        " ",
+        "k (modify)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "l (twice)",
+        ""
+      ],
+      [
+        " ",
+        "m",
+        ""
+      ],
+      [
+        " ",
+        "m (empty)",
+        ""
+      ],
+      [
+        " ",
+        "n",
+        ""
+      ],
+      [
+        " ",
+        "n (too much)",
+        ""
+      ],
+      [
+        " ",
+        "n (exact)",
+        ""
+      ],
+      [
+        " ",
+        "n (several)",
+        ""
+      ]
+    ]
+  },
+  "Set10/A_MaybeTExceptT.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        "x",
+        "worked example",
+        ""
+      ],
+      [
+        "x",
+        "worked example (same as nested)",
+        ""
+      ],
+      [
+        "x",
+        "worked example (transfer)",
+        ""
+      ],
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (no email)",
+        ""
+      ],
+      [
+        " ",
+        "a (no user)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (zero balance)",
+        ""
+      ],
+      [
+        " ",
+        "b (no balance row)",
+        ""
+      ],
+      [
+        " ",
+        "b (no account)",
+        ""
+      ],
+      [
+        " ",
+        "b (no user)",
+        ""
+      ],
+      [
+        " ",
+        "b (same as nested)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (no user)",
+        ""
+      ],
+      [
+        " ",
+        "c (no account)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (nothing)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (bad text)",
+        ""
+      ],
+      [
+        " ",
+        "e (empty text)",
+        ""
+      ],
+      [
+        " ",
+        "e (no email)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (guest)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (first fails)",
+        ""
+      ],
+      [
+        " ",
+        "g (second fails)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (short name)",
+        ""
+      ],
+      [
+        " ",
+        "h (reserved name)",
+        ""
+      ],
+      [
+        " ",
+        "h (bad email)",
+        ""
+      ],
+      [
+        " ",
+        "h (save fails)",
+        ""
+      ],
+      [
+        " ",
+        "h (same as nested)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (zero)",
+        ""
+      ],
+      [
+        " ",
+        "i (negative)",
+        ""
+      ],
+      [
+        " ",
+        "i (insufficient)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (bad text)",
+        ""
+      ],
+      [
+        " ",
+        "j (empty text)",
+        ""
+      ],
+      [
+        " ",
+        "j (unknown account)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (skipped)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "l (no account)",
+        ""
+      ],
+      [
+        " ",
+        "l (funds)",
+        ""
+      ],
+      [
+        " ",
+        "m",
+        ""
+      ],
+      [
+        " ",
+        "m (nothing)",
+        ""
+      ],
+      [
+        " ",
+        "n",
+        ""
+      ],
+      [
+        " ",
+        "n (failure)",
+        ""
+      ],
+      [
+        " ",
+        "n (unknown)",
+        ""
+      ]
+    ]
+  },
+  "Set10/B_ReaderTStateT.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        "x",
+        "worked example",
+        ""
+      ],
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (other step)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (zero times)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (restored afterwards)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (already zero)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (exactly ten)",
+        ""
+      ],
+      [
+        " ",
+        "e (fails)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (exactly ten)",
+        ""
+      ],
+      [
+        " ",
+        "f (fails, state kept)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (exact)",
+        ""
+      ],
+      [
+        " ",
+        "g (overdrawn, balance unchanged)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (twice)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (twice)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (twice)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (twice)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "l (pure)",
+        ""
+      ],
+      [
+        " ",
+        "m",
+        ""
+      ]
+    ]
+  },
+  "Set10/C_DesignStacks.hs": {
+    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "checks": [
+      [
+        "x",
+        "worked example",
+        ""
+      ],
+      [
+        "x",
+        "worked example (failure keeps log)",
+        ""
+      ],
+      [
+        " ",
+        "a",
+        ""
+      ],
+      [
+        " ",
+        "a (second)",
+        ""
+      ],
+      [
+        " ",
+        "a (unknown)",
+        ""
+      ],
+      [
+        " ",
+        "b",
+        ""
+      ],
+      [
+        " ",
+        "b (new account)",
+        ""
+      ],
+      [
+        " ",
+        "b (already first)",
+        ""
+      ],
+      [
+        " ",
+        "c",
+        ""
+      ],
+      [
+        " ",
+        "c (over)",
+        ""
+      ],
+      [
+        " ",
+        "c (other limit)",
+        ""
+      ],
+      [
+        " ",
+        "d",
+        ""
+      ],
+      [
+        " ",
+        "d (moves to front)",
+        ""
+      ],
+      [
+        " ",
+        "d (exact balance)",
+        ""
+      ],
+      [
+        " ",
+        "d (insufficient)",
+        ""
+      ],
+      [
+        " ",
+        "d (over limit)",
+        ""
+      ],
+      [
+        " ",
+        "d (unknown)",
+        ""
+      ],
+      [
+        " ",
+        "e",
+        ""
+      ],
+      [
+        " ",
+        "e (other fee)",
+        ""
+      ],
+      [
+        " ",
+        "e (unknown)",
+        ""
+      ],
+      [
+        " ",
+        "e (no limit on deposits)",
+        ""
+      ],
+      [
+        " ",
+        "f",
+        ""
+      ],
+      [
+        " ",
+        "f (deposit fails)",
+        ""
+      ],
+      [
+        " ",
+        "f (withdraw fails)",
+        ""
+      ],
+      [
+        " ",
+        "g",
+        ""
+      ],
+      [
+        " ",
+        "g (second fails)",
+        ""
+      ],
+      [
+        " ",
+        "g (empty)",
+        ""
+      ],
+      [
+        " ",
+        "h",
+        ""
+      ],
+      [
+        " ",
+        "h (empty)",
+        ""
+      ],
+      [
+        " ",
+        "i",
+        ""
+      ],
+      [
+        " ",
+        "i (no match)",
+        ""
+      ],
+      [
+        " ",
+        "i (empty)",
+        ""
+      ],
+      [
+        " ",
+        "j",
+        ""
+      ],
+      [
+        " ",
+        "j (single digit)",
+        ""
+      ],
+      [
+        " ",
+        "j (no digits)",
+        ""
+      ],
+      [
+        " ",
+        "j (empty)",
+        ""
+      ],
+      [
+        " ",
+        "k",
+        ""
+      ],
+      [
+        " ",
+        "k (empty)",
+        ""
+      ],
+      [
+        " ",
+        "k (two items)",
+        ""
+      ],
+      [
+        " ",
+        "k (second item missing, input consumed)",
+        ""
+      ],
+      [
+        " ",
+        "l (success)",
+        ""
+      ],
+      [
+        " ",
+        "l",
+        ""
+      ],
+      [
+        " ",
+        "m (success)",
+        ""
+      ],
+      [
+        " ",
+        "m",
+        ""
+      ]
+    ]
+  }
+}

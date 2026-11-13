@@ -31,8 +31,10 @@ import Lhbe.Check
 -- ---------------------------------------------------------------------
 
 -- The String is read as an Int, then one is added, then it is shown again.
--- Without the annotation nothing says which type to read, and the code is
--- ambiguous.
+-- Without the annotation, numeric defaulting selects Integer: it compiles.
+-- In contrast, @show (read s)@ is genuinely ambiguous in a source module:
+-- Read and Show alone cannot select a type. Try both in a scratch module,
+-- not only GHCi (whose extended defaulting rules can differ).
 quantityPlusOne :: String -> String
 quantityPlusOne s = show ((read s :: Int) + 1)
 

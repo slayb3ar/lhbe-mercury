@@ -5,7 +5,8 @@ biggest difference, in rough order of importance.
 
 ## 1. Keep the feedback loop immediate
 
-Run `./run.sh` before you write anything. Keep its output visible. If you
+Complete `ORIENTATION.md` before discovery tasks. Follow `REQUIRED_PATH.md`.
+Run the selected-module fallback in `SETUP.md` before you write anything. Keep its output visible. If you
 have to switch windows to see whether your code compiles, the loop is too
 slow.
 
@@ -31,7 +32,7 @@ valuable tool in the program.
 
 | Layer | About how long | Tool |
 | --- | --- | --- |
-| 1 | Instant | The typechecker output in `./run.sh` |
+| 1 | Instant | The selected-module GHCi output (reload after saving) |
 | 2 | Under 15 seconds | Type errors and typed holes |
 | 3 | Under a minute | Hoogle |
 | 4 | Under 5 minutes | LLM or web search, for "why" and "what should I" |
@@ -65,7 +66,8 @@ better?" Keep asking until you have a reason to say no.
 
 ## Daily rhythm
 
-- Work in order through the modules.
+- Work in required-path order; distinguish checks, task completion and mastery.
+- Spend ten minutes on yesterday's retrieval variation before new tasks.
 - Commit at the end of each module. Open a PR per set (or per module if you
   prefer) on a branch named after you and the set.
 - Prepare for your call: pick the exercise you found hardest, and your top

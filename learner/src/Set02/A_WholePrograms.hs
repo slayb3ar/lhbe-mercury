@@ -84,12 +84,12 @@ receiptText = todo
 printReceipt :: (String -> IO ()) -> [(String, Int)] -> IO ()
 printReceipt = todo
 
--- - [ ] **i** A real program: greet "Ada" using the real `putStrLn`.
+-- MANUAL i: A real program: greet "Ada" using the real `putStrLn`.
 -- Run it in GHCi (just type @welcome@) and watch it print.
 welcome :: IO ()
 welcome = todo
 
--- - [ ] **j** The same with the name left open. The type of the whole
+-- MANUAL j: The same with the name left open. The type of the whole
 -- expression is the clue: what is the type of @greetWith putStrLn@?
 greetPrinter :: String -> IO ()
 greetPrinter = todo
@@ -122,8 +122,6 @@ main =
     , check "g (one)" "Widget x3" (receiptText [("Widget", 3)])
     , check "g (edge)" "" (receiptText [])
     , checkIO "h" ["Widget x3\nGadget x1"] (captureOutput (\say -> printReceipt say [("Widget", 3), ("Gadget", 1)]))
-    , check "i" True (welcome `seq` True)
-    , check "j" True (greetPrinter `seq` True)
     , checkIO "k" ["Widget: 5 in stock"] (captureOutput (\say -> reportStock say "Widget" 5))
     , checkIO "k (zero)" ["Widget: out of stock"] (captureOutput (\say -> reportStock say "Widget" 0)) -- check "k (zero)"
     , checkIO "l" 2 (countRuns twice)

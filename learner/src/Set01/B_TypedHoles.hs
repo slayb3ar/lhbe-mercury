@@ -68,7 +68,8 @@ exD = todo
 
 -- - [ ] **e** Double the number first, then add one: exE 5 is 11, exE 0 is 1.
 -- Start from: @exE x = _ (_ x)@
--- Two helpers fit both holes. How do the types tell you the order?
+-- Two helpers fit both holes. Types permit either order; use the requested
+-- behaviour and a distinguishing input to choose.
 exE :: Int -> Int
 exE = todo
 

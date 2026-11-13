@@ -1,87 +1,88 @@
-# Rollout plan
+# Rollout and ten-business-day pilot
 
-How to go from this repo to real learners. No dates are fixed; each phase
-starts when the previous one's exit criteria are met.
+Status: independent language improvements implemented; technical checks
+recorded in VERIFICATION.md. Full program **not yet pilot-ready**: backend
+integration, actual CI wiring, clean setup and watcher gates remain open.
+No learner pilot or validated two-week outcome exists.
 
-## Roles
+## Owners and release gates
 
-| Role | Does | Needed from |
-| --- | --- | --- |
-| Program owner | Runs the pilot, tracks results, decides what's next | You |
-| Author(s) | Writes and fixes exercise modules | You and other engineers |
-| Mentors | Run calls and PR review, per `MENTOR_GUIDE.md` | 2 or 3 engineers to start |
-| Pilot learners | Do the program and give feedback | 4 to 6 people, mixed backgrounds |
+Assign a named program owner, backend owner and primary/backup mentor before
+recruiting 4–6 experienced programmers new to Haskell.
 
-## Phase 0: first build (about an hour, one person with GHC)
+1. Language gate: isolated generation/lint, deterministic output, all solutions,
+   exact starter expectations, harness mutations and compiler configuration.
+2. Tooling gate: clean learner-only package; installation; GHCi selection,
+   reload, check execution and error recovery. Complete the actual documented
+   ghciwatch installation and all rows below, or explicitly approve a
+   fallback-only pilot with the watcher disabled in its learner instructions.
+3. Backend gate: inspect the actual repository and implement all four modules
+   in DOMAIN_MODULES.md plus later feature revisits and safe synthetic fixtures.
+4. Delivery gate: wire tools/check.py into the confirmed CI provider; verify
+   the published package contains no solutions, mentor notes or fixture mutations.
+5. Assessment gate: mentor calibration using MASTERY_PROBES.md; placement,
+   required-path budget, final task and retention check assigned.
+6. Only then run a complete pilot; a language-only rehearsal is not that pilot.
 
-1. Install GHC, cabal and ghciwatch (`learner-static/SETUP.md`).
-2. Run `python3 tools/build.py` and `tools/verify.sh`.
-3. Work through the first-build checklist in `docs/AUTHORING_GUIDE.md` and fix
-   whatever shows up. Sets 0 and 1 were written without a compiler.
-4. Do Set 0, Module A yourself, end to end, in the learner repo.
+## Watcher acceptance record (all currently NOT RUN)
 
-**Exit:** all solutions pass, all stubs load, `./run.sh` shows results on save.
+Use a disposable generated learner package, record exact version/install command,
+OS, invocation, observed output, elapsed time and recovery actions for each:
 
-## Phase 1: you go first (about a week)
+| Case | Acceptance |
+| --- | --- |
+| Initial load | Correct exercise results appear without ambiguous main |
+| Save | Changing one answer triggers new results for that file |
+| Type error | Error visible; repair + save restores results |
+| Typed hole | Found-hole type/fits visible; repair restores checks |
+| Switch files | Distinct checks run for each newly selected exercise |
+| Nontermination | Interrupt or terminate/restart returns to useful checking |
+| Post-hang repair | A subsequent saved correction is checked successfully |
 
-You are the first learner. Work through Set 0 (skip what you know, with a
-quick check) and Set 1 with the learner guide, solo.
+Set a 45-second observation limit for hangs; stop/restart instead of waiting.
+Test the recovery mechanism, do not merely document Ctrl-C and assume it works.
 
-- Note every place you got stuck, and whether the exercise or the setup
-  was at fault.
-- Fix those exercises and add missing intermediate ones.
-- Record timings per module.
+## Ten-day proposal
 
-**Exit:** you can finish Set 1 without outside help, and know where to fix.
+The single schedule and required/extension rules live in
+learner-static/REQUIRED_PATH.md. Set 0 is prerequisite work outside the clock.
+Plan six active hours/day including practice and mentor time. Day 9 is a
+known overload risk, not a justified estimate. Preserve Day 10 for the final
+independent change. Record overrun rather than quietly cutting required work.
 
-## Phase 2: pilot cohort (about two to three weeks)
+## Graduation rubric (mentor-only)
 
-1. Recruit 4 to 6 learners across both tracks, and 2 or 3 mentors.
-2. Mentors read `MENTOR_GUIDE.md` and shadow your first call.
-3. Run Sets 0 and 1 with regular calls (2 to 3 a week for part-time
-   learners, daily for full-time).
-4. Hold a 20-minute retro after each set.
+Provide an unfamiliar, safe backend task after practice, using the actual
+repository. Prepare a requirement change the learner has not seen.
 
-**Exit:** most learners finish Set 1; the retro list of fixes is short.
+Score each dimension 0=unable, 1=needed substantial hints, 2=independent with
+ordinary documentation/tool use: navigation, implementation, failure-case
+tests, debugging, explanation, response to changed requirement.
+Require 2 in every dimension, passing actual test commands and no safety issue.
+Record documentation/tool/AI assistance and mentor interventions; have another
+mentor review borderline decisions. A failed dimension gets targeted practice
+and a different retry task. Exercise completion or attendance is not graduation.
 
-## Phase 3: grow the content
+## Pilot tracking template (one entry per learner/module)
 
-Author Sets 2 and 3 using what the pilot taught you, pilot them with the same
-cohort, then continue per `docs/CURRICULUM.md`: 4 to 6 for the core track,
-then 7 to 10 for engineers.
+- Pseudonymous learner ID, date, placement evidence, module and required labels.
+- Active minutes (exclude breaks), elapsed days, setup-failure minutes/details.
+- Sticking point, attempted tools, first failing input, resolution.
+- Automated gate / requested-task gate / mastery gate, each with evidence/date.
+- Mentor active minutes, hints/interventions, confidence before/after.
+- Retrieval variation and unaided outcome, including failures.
+- Independent final task dimension scores and requirement-change result.
+- Short-delay retention: 3–5 business days later, an unfamiliar variation;
+  repeat explanation/failure testing and record unaided outcome.
 
-## Choosing a format
+Keep identifying information and actual learner code out of published fixtures.
+Capture failures and withdrawals, not just successful graduates.
 
-| Format | When | Notes |
-| --- | --- | --- |
-| Solo self-study | Just you, no mentor yet | Use the "working alone" section of the learner guide. |
-| Peer group | A few engineers, no dedicated mentors | Pair up for PR review and a call per week. One experienced person runs the first call. |
-| Mentor-led | Real cohorts | Daily 30-minute calls for full-time learners. |
+## Decision after pilot
 
-## What to track
-
-Keep one row per learner per module in a sheet:
-
-| Learner | Track | Module | Days taken | Mentor calls | Stuck on | Confidence 1 to 5 | Notes |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-
-From that, watch: days per set, where learners get stuck (exercises where
-many are stuck are broken or missing a step), how often they escalate and
-to which layer, and who is skipping or avoiding.
-
-## Retro questions (after each set)
-
-- Which exercise took longest, and was it hard for a good reason?
-- Where did you want an explanation that wasn't there?
-- Which feedback layer helped most? Which was slow?
-- Did you use an LLM? How, and did it help you learn?
-- What would you change in the order?
-
-## Risks to watch
-
-- **Exercise quality.** Pilot every module before wider use.
-- **Mentor skill.** Stealing learning is easy to do without noticing; shadow
-  early and review each other's calls.
-- **Non-engineer frustration.** Slow the pace and step in sooner.
-- **LLM over-reliance.** Reinforce the layer rules in call one.
-- **Scope creep.** Don't let two tracks become two programs; keep one path.
+Report cohort size, starting skill, completion days, per-module median/range,
+setup incidents, mentor time, independent scores and retention (including
+missing observations). Inspect every overrun, especially Days 8–9.
+Decide whether to revise prerequisites, extension allocation, schedule or support.
+Only describe ten-day readiness as observed for the measured cohort, with
+limitations; never turn this proposed schedule into a general guarantee.

@@ -32,7 +32,7 @@ import Lhbe.Check
 -- Worked example (done for you)
 -- ---------------------------------------------------------------------
 
--- | Every natural number, without end. Nothing is computed until a
+-- | Nonnegative Ints through maxBound (finite). Nothing is computed until a
 -- consumer asks for the next element.
 naturals :: [Int]
 naturals = [0 ..]

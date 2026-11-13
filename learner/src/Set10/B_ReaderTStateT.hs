@@ -166,6 +166,9 @@ runApp = todo
 logApp :: Log -> String -> App ()
 logApp = todo
 
+-- Pure State discarded by a failing result is not rollback of external
+-- effects. IO, sent messages and database writes already performed remain;
+-- real transactions and compensation require explicit backend mechanisms.
 
 -- Test harness.
 runLogged :: (Log -> IO a) -> IO (a, [String])

@@ -10,13 +10,14 @@ tools/build.py    Generates learner/ and solutions/ and docs/MENTOR_NOTES.md.
 tools/verify.sh   Compiles and tests generated output (needs GHC).
 learner-static/   Files copied into learner/ (README, setup, scripts).
 learner/          GENERATED. This is what learners get (stubs, no solutions).
-solutions/        GENERATED. Reference answers, included for everyone.
+solutions/        GENERATED. Reference answers, authors/mentors only.
 ```
 
 When maintaining the curriculum, edit `authoring/` rather than generated
-files, then run `uv run python tools/build.py` in a separate clean checkout.
-The complete course, including source and solutions, is shared as a template;
-each learner creates their own repository and edits `learner/` there.
+files. Run `uv run tools/check.py` for isolated verification without changing
+this checkout. In a disposable checkout only, regenerate with
+`uv run tools/build.py --force`. Publish only freshly generated learner/;
+never share the full author template as the learner distribution.
 
 **Warning:** the generator deletes and rebuilds `learner/` and `solutions/`.
 Learners should not run it in a checkout containing their exercise answers:
@@ -82,7 +83,8 @@ but only some are valid.
 - **One twist at a time.** Each exercise adds one new idea to the last one.
 - **Real problems.** Prefer examples from our own domain so the pain of a
   bad design feels real. Toy examples invite "nobody would write it this way".
-- **Linear path.** Exercises are strictly ordered; no skill tree.
+- **Linear path.** Use REQUIRED_PATH.md; extensions are mentor-assigned,
+  not hidden requirements. Supply prerequisites before independent discovery.
 - **Progress is visible.** Checkbox or typed hole per task.
 - **Let learners build the abstraction.** Show many concrete examples; don't
   hand them an analogy.
@@ -90,7 +92,9 @@ but only some are valid.
 ## Authoring workflow
 
 1. Draft the module in `authoring/`.
-2. `python3 tools/build.py` (lint passes), then `tools/verify.sh` (needs GHC).
+2. `uv run tools/check.py` (GHC, uv required). Review generated diffs in the
+   disposable workspace. Regenerate maintained outputs only after preserving
+   progress; use --force solely in that disposable copy.
 3. Have someone who doesn't know the topic work through it while a mentor
    watches. Record where they got stuck. Fix every place they got stuck for
    the wrong reason, and add the missing intermediate exercise if the jump
@@ -99,12 +103,13 @@ but only some are valid.
 5. Record the pilot in `docs/ROLLOUT.md` and mark the module reviewed in
    `docs/CURRICULUM.md`.
 
-## First-build checklist (all sets were written without a compiler)
+## Acceptance checklist
 
-The first person with GHC installed should do this once and fix what shows up:
+Compilation has been checked on GHC 9.12.4; no learner pilot is complete.
+See VERIFICATION.md. Retain these manual compiler/setup acceptance checks:
 
-1. `python3 tools/build.py && tools/verify.sh`. Every solution must pass; every
-   stub must load.
+1. `uv run tools/check.py`. Every solution must pass; untouched starters must
+   match their reviewed expectations, including intentional mistakes.
 2. In `learner/`, run `cabal repl lib:lhbe` and check all modules load.
 3. Run `./run.sh` and confirm that saving a file prints test results (that is,
    the `-- $> main` evaluation works) and that `--clear` behaves.
@@ -121,6 +126,24 @@ The first person with GHC installed should do this once and fix what shows up:
    in `typeOf`, as the exercises assume.
 8. Compile with `-Wall` once, to see if any warnings point to mistakes.
 9. Work through `docs/KNOWN_RISKS.md`: constructs the authors were least sure of.
+
+## Starter expectation review and CI
+
+tools/starter-expectations.json lists every check status, label and expected
+failure diagnostic, not a broad exception allowlist. Review changes against
+authoring source on GHC 9.12.4. Untouched TODO, deliberate wrong starters,
+deferred errors and unexpected failures are distinct; no arbitrary [!] is
+acceptable. See VERIFICATION.md for the reviewed exceptional modules.
+Do not generate this baseline from a learner workspace.
+
+Use -- MANUAL <id>: for tasks whose behaviour/technique is not automatically
+assessed, with explicit observation criteria in MENTOR notes. Do not add seq
+checks to make these appear complete. Maintain the mandatory probe table.
+
+The provider-neutral CI entrypoint is uv run tools/check.py. Actual provider
+wiring is blocked until that provider is confirmed. Add no guessed workflow.
+Run in the documented compiler environment; fixture mutations stay in scratch
+workspaces and never in the learner package.
 
 ## Adding a module
 

@@ -1,8 +1,9 @@
 # Placement test (draft)
 
-Goal: place a learner in under 10 minutes, so no one wastes time on what they
-already know. Give it on paper or in a doc. Stop at the first tier where the
-learner has no idea; place them at the start of that tier.
+Goal: an adaptive practical placement for experienced programmers. Budget
+30–45 minutes; do not infer skill from confidence or paper answers alone.
+Run the tooling gate first. Stop each branch at its first failed practical
+check and assign that prerequisite, while recording strengths in later branches.
 
 Tell learners: guessing is fine, but say "not too sure", "pretty sure" or
 "no idea" for each answer.
@@ -63,6 +64,22 @@ Shaky: start at **Set 4**. Solid here, but unfamiliar with records: **Set 5**.
     Answer: `getLine >>= \x -> putStrLn x` (or `getLine >>= putStrLn`).
 15. What does `ExceptT String IO Int` mean?
     Answer: an IO action that might fail with a `String` error, or succeed with an `Int`.
+
+## Practical gates (mandatory, even for experienced Haskell users)
+
+| Gate | Observe unaided | If missing |
+| --- | --- | --- |
+| Tooling | Select module, reload, run main, use Hoogle by type, read a hole/type error | ORIENTATION + Set1 before other work |
+| Records | Define and update a small record without mutating the original | Set05.A; earlier data modules if constructors are unclear |
+| Folds | Trace foldr on empty and three-element input; change the step | Set07.A with list recursion bridge |
+| Applicative | Combine two Maybe inputs; predict absence and explain independence | Set08.A after Functor |
+| Effects | Sequence dependent IO and explain failure effects remaining done | Sets02.D/03.D then 09/10 as needed |
+
+Pass a module only after its mastery probe plus a small unfamiliar variation,
+not by recognizing a definition. Record which gates were actually observed.
+If basic expressions/functions/lists are shaky, assign relevant Set 0 modules
+before starting the ten-day clock. Any expedited skipping requires the same
+three assessment gates, not confidence alone.
 
 ## Placement
 

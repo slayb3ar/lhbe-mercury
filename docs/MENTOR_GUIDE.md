@@ -26,6 +26,19 @@ Questions to use (none are about Haskell, they're about how we find out):
 Save style comments for PR review. A call is the closest you get to the
 learner's inner thought process; spend it on thinking.
 
+## Assessment contract
+
+Use MASTERY_PROBES.md: one mandatory probe per required module; generated
+MENTOR_NOTES.md supplies optional deeper probes. Record three distinct gates:
+automated required checks; requested task/code review (manual experiments,
+signatures, eta reduction and desugaring cannot be inferred from green tests);
+mentor mastery with an unfamiliar variation. An extension may remain unfinished.
+Set02.A i/j specifically require observing the output, not evaluating seq.
+
+Reserve ten minutes daily for unaided retrieval from the previous day and
+revisit one topic after 2–3 days. Record hints and mentor minutes. Give direct
+help for tooling blockers rather than turning setup into a guessing exercise.
+
 ## Call format (30 minutes)
 
 1. **Open (3 min).** Ask what's on their mind. Let them lead. Their

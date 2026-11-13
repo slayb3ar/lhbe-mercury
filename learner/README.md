@@ -3,28 +3,28 @@
 Work through the modules in order. Each module is a Haskell file under
 `src/`. Read the short intro at the top, study the worked example, then
 replace each `todo` with your own answer. The test at the bottom of the
-file tells you right away whether you got it.
+file checks selected behaviour; a mentor also reviews the requested technique
+and manual tasks. Extension checks may remain unfinished.
 
-Create your own repository from the starter template first; see the root
-`README.md` for instructions and Git progress tracking. Reference answers
-are included in `../solutions/`; try the exercises before consulting them.
+Use the learner-only package supplied by your mentor. Reference answers and
+mentor material are distributed separately, not alongside this workspace.
+Initialize your own private Git repository if you want progress history.
 
 **Do not run `tools/build.py` in your learning checkout.** It deletes and
 rebuilds this directory, erasing your answers and resetting your progress.
 
 ## Start
 
-1. Follow `SETUP.md` once.
-2. Run `./run.sh` and keep that window visible next to your editor.
-3. Open `src/Set00/A_Values.hs` and begin. (Already know some Haskell? Ask
-   your mentor about the placement test.)
+1. Follow `SETUP.md`, then `ORIENTATION.md` with your mentor.
+2. Run `./run-fallback.sh Set01.A_TypeSignatures` and keep it visible.
+3. Follow `REQUIRED_PATH.md`; take Set 0 first only if placement assigns it.
 
 ## Rules
 
 - **Do the exercises in order.** If one is hard, break it into pieces. Don't
   skip it.
-- **Tick the box** (`- [x]`) in the comment when an exercise passes, and tick
-  the module in `PROGRESS.md` when all its checks show `[x]`.
+- **Track three gates** in `PROGRESS.md`: automated required checks, requested
+  task/code review, and mentor mastery. A green test does not prove all three.
 - **Don't edit** `Lhbe/Check.hs`, or the `main` and `-- $> main` lines at the
   bottom of each module.
 - **Write down confusion.** Add a comment like `-- ? why does this work?` in

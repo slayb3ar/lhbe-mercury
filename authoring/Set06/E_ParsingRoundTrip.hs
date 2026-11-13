@@ -82,11 +82,14 @@ safeHead (x : _) = Just x
 -- SOLUTION-END
 
 -- - [ ] **f** Whole-number division with `div` that is total: `Nothing` when
--- the divisor is zero.
+-- the divisor is zero or the mathematical result cannot fit in Int.
+-- In particular, minBound divided by -1 is unrepresentable.
 safeDivide :: Int -> Int -> Maybe Int
 -- SOLUTION-BEGIN
 safeDivide _ 0 = Nothing
-safeDivide a b = Just (a `div` b)
+safeDivide a b
+  | a == minBound && b == -1 = Nothing
+  | otherwise = Just (a `div` b)
 -- SOLUTION-END
 
 data Status = Pending | Shipped | Delivered
@@ -187,7 +190,7 @@ digitsToPercent ds
 
 -- MENTOR: Must-cover: what a total function guarantees. Ask "what does the type `String -> Maybe Percent` promise that `String -> Percent` could not?" and "how do we know our parser never crashes? Which inputs did we try?" Check that the empty string and "%" were tried (exercise n).
 -- MENTOR: Cardinality: ask the learner to explain, in their own words, why `Bool -> Bool` has 4 values (c, d) and why there cannot be a function from text to Status that is the exact inverse of render (k). Count the Strings versus the Statuses.
--- MENTOR: Exercise n: a learner using `last`, `init` or `read` directly on arbitrary text will hit a crash on "" or on non-digits. Ask them to find the input that breaks it, rather than telling them. The use of `read` is only safe after the digits have been checked: ask why.
+-- MENTOR: Exercise n: a learner using `last`, `init` or `read` directly on arbitrary text will hit a crash on "" or on non-digits. Ask them to find the input that breaks it, rather than telling them. The use of `read` here relies on both checked digits and the three-digit length cap; without a cap, parse Integer and validate bounds before converting to Int. Ask why.
 -- MENTOR: Exercises i/j/k: ask which direction of the round trip is guaranteed (render, parse) and which is not (parse, render), and what normalization means. Which would we want to test in a real code base?
 -- MENTOR: Exercise g: ask what `succ Delivered` does, whether the type system warned us, and what the type of `nextStatus` now tells every caller.
 
@@ -202,6 +205,12 @@ main =
     , check "e (empty)" Nothing (safeHead ([] :: [Int]))
     , check "f" (Just 3) (safeDivide 7 2)
     , check "f (zero)" Nothing (safeDivide 5 0)
+    , check "f (overflow)" Nothing (safeDivide minBound (-1))
+    , check "f (min)" (Just minBound) (safeDivide minBound 1)
+    , check "f (max)" (Just maxBound) (safeDivide maxBound 1)
+    , check "f (negative)" (Just (-4)) (safeDivide (-7) 2)
+    , check "f (negative divisor)" (Just (-4)) (safeDivide 7 (-2))
+    , check "f (both negative)" (Just 3) (safeDivide (-7) (-2))
     , check "f (zero numerator)" (Just 0) (safeDivide 0 5)
     , check "g" (Just Shipped) (nextStatus Pending)
     , check "g (middle)" (Just Delivered) (nextStatus Shipped)

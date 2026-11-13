@@ -22,7 +22,7 @@
 -- right shape passes.
 module Set10.C_DesignStacks where
 
-import Control.Applicative ((<|>))
+import Control.Applicative (empty, (<|>))
 import Control.Monad (when)
 import Control.Monad.Trans.Class (lift)
 import Control.Monad.Trans.Except (ExceptT, runExceptT, throwE)
@@ -31,6 +31,7 @@ import Control.Monad.Trans.Reader (ReaderT, asks, runReaderT)
 import Control.Monad.Trans.State.Strict (State, StateT (..), get, modify, put, runState)
 import Control.Monad.Trans.Writer.Strict (Writer, WriterT (..), runWriter, tell)
 import Data.Char (isDigit)
+import Lhbe.Parse (decimalInt)
 import Lhbe.Check
 
 -- ---------------------------------------------------------------------
@@ -145,6 +146,8 @@ satisfy = todo
 -- - [ ] **j** Parse one or more digits as a number. Use `satisfy isDigit`
 -- and `<|>` for "or else": `a <|> b` tries `a`, and if it fails tries `b`
 -- from the SAME starting input. Why does this stack give you that for free?
+-- Oversized decimal input must fail rather than wrap; use the supplied
+-- decimalInt helper after collecting the digits.
 number :: Parser Int
 number = todo
 

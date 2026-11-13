@@ -22,6 +22,7 @@ module Set09.B_DoDesugaring where
 
 import Data.Char (isDigit)
 import Data.IORef
+import Lhbe.Parse (decimalInt)
 import Lhbe.Check
 
 -- Helpers (all given).
@@ -29,9 +30,7 @@ import Lhbe.Check
 type Env = [(String, String)]
 
 parseInt :: String -> Maybe Int
-parseInt s
-  | not (null s) && all isDigit s = Just (read s)
-  | otherwise = Nothing
+parseInt = decimalInt
 
 lookupInt :: String -> Env -> Maybe Int
 lookupInt key env = lookup key env >>= parseInt

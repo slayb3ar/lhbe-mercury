@@ -15,6 +15,9 @@
 -- If @ask :: IO String@ then after @name <- ask@ the name @name@ has type
 -- @String@. With @let name = ask@ the name has the type @IO String@: it is
 -- the action itself, not run. The two sides of @<-@ have different types.
+-- This is one way to use an IO result, not the only way: fmap transforms
+-- results inside IO, and >>= passes them to the next action (later sets).
+-- There is no general pure extraction from IO String to String.
 --
 -- @pure x@ is an action that does nothing and gives @x@ as its result.
 --
