@@ -27,6 +27,22 @@ import Data.Maybe (catMaybes, fromMaybe, isJust)
 import Lhbe.Parse (decimalInt)
 import Lhbe.Check
 
+-- ---------------------------------------------------------------------
+-- Before you start: list patterns and recursion
+-- ---------------------------------------------------------------------
+
+-- [] matches an empty list; x : rest splits a nonempty list.
+-- This worked example counts elements without using length.
+countItems :: [a] -> Int
+countItems [] = 0
+countItems (_ : rest) = 1 + countItems rest
+
+-- The empty equation is the base case. Each recursive call consumes a
+-- smaller list, making progress toward that case. Trace [True, False] to [].
+-- In GHCi or a practice file, change the example to count only True values.
+-- Explain why recursing on the original list instead of rest would not
+-- make progress. Review your trace with your mentor before continuing.
+
 -- The shop's prices, used in many exercises.
 catalogue :: [(String, Int)]
 catalogue = [("apple", 3), ("pear", 5), ("melon", 8)]

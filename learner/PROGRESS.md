@@ -1,8 +1,10 @@
 # Progress
 
-Three separate gates: automated checks, requested task/code review, mentor mastery. Green tests alone do not imply completion. See ORIENTATION.md and REQUIRED_PATH.md.
+Update this file by hand: change `[ ]` to `[x]`. Running checks does not tick boxes or save progress here. Do not regenerate it while learning.
 
-| Module | Automated | Task/code review | Mentor mastery |
+For each required module: tick Checks after its required checks pass; Task reviewed after checking the requested technique and manual tasks; Explained to mentor after demonstrating understanding. Extensions may stay unfinished. See REQUIRED_PATH.md.
+
+| Module | Checks | Task reviewed | Explained to mentor |
 | --- | --- | --- | --- |
 | `Set00.A_Values` | [ ] | [ ] | [ ] |
 | `Set00.B_Functions` | [ ] | [ ] | [ ] |

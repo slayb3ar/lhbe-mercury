@@ -118,7 +118,7 @@ def main():
     modules = []
     mentor_md = ["# Mentor notes (generated from `-- MENTOR:` comments)\n",
                  "Do not edit by hand. Regenerate only in an isolated author copy with `uv run tools/build.py --force`.\n"]
-    progress = ["# Progress\n", "Three separate gates: automated checks, requested task/code review, mentor mastery. Green tests alone do not imply completion. See ORIENTATION.md and REQUIRED_PATH.md.\n", "| Module | Automated | Task/code review | Mentor mastery |\n| --- | --- | --- | --- |"]
+    progress = ["# Progress\n", "Update this file by hand: change `[ ]` to `[x]`. Running checks does not tick boxes or save progress here. Do not regenerate it while learning.\n", "For each required module: tick Checks after its required checks pass; Task reviewed after checking the requested technique and manual tasks; Explained to mentor after demonstrating understanding. Extensions may stay unfinished. See REQUIRED_PATH.md.\n", "| Module | Checks | Task reviewed | Explained to mentor |\n| --- | --- | --- | --- |"]
     for path in sorted(AUTH.rglob("*.hs")):
         rel = path.relative_to(AUTH)
         mod = ".".join(rel.with_suffix("").parts)

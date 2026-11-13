@@ -108,6 +108,7 @@ Do not edit by hand. Regenerate only in an isolated author copy with `uv run too
 
 ## Set02.E_Maybe
 
+- Before the Maybe tasks, check the countItems trace and the selective-count variation. Ask the learner to identify the base case and structural progress; these are manual prerequisite checks, not part of main.
 - Must-cover: failures are values, not crashes. Have the learner run `head []` in GHCi and read the output, then ask "what does the type of safeHead promise that the type of head does not?"
 - Ask for the type of `priceOf "apple"` and then ask them to try `priceOf "apple" + 1`. Have them read the error and say what the compiler is protecting them from.
 - If the learner reaches for `fromJust` or `isJust` followed by something unsafe, ask "what happens when the answer is Nothing?" and have them try it.
@@ -235,6 +236,7 @@ Do not edit by hand. Regenerate only in an isolated author copy with `uv run too
 
 ## Set06.C_SemigroupMonoid
 
+- Before the instance tasks, check the identifier mismatch and the CustomerId unwrapper. Ask why Label and String are interchangeable but CustomerId and TicketId are not. Assess this manually, separately from main.
 - Must-cover: laws as expectations. GHC accepts the `Diff` instance and `mempty = HighWater 0`. Ask "who checks the laws, and how could we become more sure?" The learner should check identity for a negative HighWater by hand (exercise e) and say why `HighWater 0` would be wrong.
 - Ask why `Int` has no Semigroup instance of its own (sum? product? max?) and what the Sum/Product wrappers are for. Let them state it; do not hand them the answer.
 - Exercises f/g: ask what the empty list gives for each and why that follows from `mempty` of `Any` and `All`. Which value is the identity of "or", and of "and"?

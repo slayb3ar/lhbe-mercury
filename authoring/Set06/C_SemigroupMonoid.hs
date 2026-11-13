@@ -26,6 +26,28 @@ import Data.Monoid (All (..), Any (..), Sum (..))
 import Lhbe.Check
 
 -- ---------------------------------------------------------------------
+-- Before you start: newtype versus type synonyms
+-- ---------------------------------------------------------------------
+
+-- A synonym is interchangeable with the original type.
+type Label = String
+
+-- These wrappers instead create distinct types, even with the same field.
+newtype CustomerId = CustomerId Int deriving (Eq, Show)
+newtype TicketId = TicketId Int deriving (Eq, Show)
+
+-- Construct with TicketId 7; unwrap by matching on the constructor.
+ticketNumber :: TicketId -> Int
+ticketNumber (TicketId n) = n
+
+-- Try ticketNumber (CustomerId 7) in GHCi and explain the rejection.
+-- In a practice file, define an unwrapper for CustomerId. Explain why
+-- replacing both newtypes with type synonyms would lose this protection.
+-- To require smart constructors, hide raw constructors at a module boundary.
+-- The Money wrapper below uses the same wrapping and unwrapping pattern.
+-- MENTOR: Before the instance tasks, check the identifier mismatch and the CustomerId unwrapper. Ask why Label and String are interchangeable but CustomerId and TicketId are not. Assess this manually, separately from main.
+
+-- ---------------------------------------------------------------------
 -- Worked example (done for you)
 -- ---------------------------------------------------------------------
 

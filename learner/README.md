@@ -1,50 +1,84 @@
-# Learn Haskell by Exercises
+# Start here
 
-Work through the modules in order. Each module is a Haskell file under
-`src/`. Read the short intro at the top, study the worked example, then
-replace each `todo` with your own answer. The test at the bottom of the
-file checks selected behaviour; a mentor also reviews the requested technique
-and manual tasks. Extension checks may remain unfinished.
+Yes—you will fill in the exercises. First, get the tools working.
 
-Use the learner-only package supplied by your mentor. Reference answers and
-mentor material are distributed separately, not alongside this workspace.
-Initialize your own private Git repository if you want progress history.
+## First time
 
-**Do not run `tools/build.py` in your learning checkout.** It deletes and
-rebuilds this directory, erasing your answers and resetting your progress.
+1. Follow [SETUP.md](SETUP.md) to install and check the tools.
+2. Do the short [ORIENTATION.md](ORIENTATION.md) walkthrough.
+3. Start Set 1 below. If basic programming is new to you, do Set 0 first.
+   Your mentor can help you choose.
 
-## Start
+## Your first exercise
 
-1. Follow `SETUP.md`, then `ORIENTATION.md` with your mentor.
-2. Run `./run-fallback.sh Set01.A_TypeSignatures` and keep it visible.
-3. Follow `REQUIRED_PATH.md`; take Set 0 first only if placement assigns it.
+From this folder, run:
 
-## Rules
-
-- **Do the exercises in order.** If one is hard, break it into pieces. Don't
-  skip it.
-- **Track three gates** in `PROGRESS.md`: automated required checks, requested
-  task/code review, and mentor mastery. A green test does not prove all three.
-- **Don't edit** `Lhbe/Check.hs`, or the `main` and `-- $> main` lines at the
-  bottom of each module.
-- **Write down confusion.** Add a comment like `-- ? why does this work?` in
-  your code. Those notes are the most useful thing you can bring to a call.
-
-## When you are stuck: go down this list, in order
-
-1. Read the compiler output. All of it. Not just "red".
-2. Use a typed hole (`_`) to ask GHC the type of the missing piece.
-3. Use Hoogle (https://hoogle.haskell.org), searching by type.
-4. Ask an LLM or search the web for a _why_ question, never to get the answer.
-5. Message your mentor, after trying 1-4.
-
-Read `LEARNER_GUIDE.md` for habits that make the biggest difference.
-
-## Reading the test output
-
+```sh
+./run-fallback.sh Set01.A_TypeSignatures
 ```
-  [x] a            passed
-  [ ] b            not done yet
-  [!] c: expected 4, but got 5
-RESULT: 1/3 passed, 1 not done yet
-```
+
+Open `src/Set01/A_TypeSignatures.hs` in your editor. Read the introduction,
+worked example, and first task. Follow that task's instructions: most tasks
+replace `todo`, but this module asks you to add type signatures.
+
+After each change:
+
+1. **Save** the file in your editor.
+2. Type `:r` in GHCi to reload it.
+3. Type `main` in GHCi to run its checks.
+
+**Saving alone does not reload or run checks.**
+
+For Set 0 instead, run `./run-fallback.sh Set00.A_Values` and open
+`src/Set00/A_Values.hs`.
+
+## What updates automatically?
+
+| What | How it changes |
+| --- | --- |
+| Your answers | You edit and save them. Nothing overwrites them automatically. |
+| Check results | Run `main` after reloading with `:r`. |
+| Exercise checkboxes and `PROGRESS.md` | You and your mentor tick them manually. |
+| Course files | Maintainers generate the starting files before sharing them. You never need to regenerate them. |
+
+**Do not run `tools/build.py` or copy a fresh course over your answers.**
+Regeneration deletes the learner workspace and resets progress.
+
+## Reading results
+
+- `[x]`: this check passed.
+- `[ ]`: still unfinished (`todo`).
+- `[!]`: wrong answer or an exception. Some tasks deliberately start broken;
+  read their instructions. Set 1 A starts with errors until you add signatures.
+
+Passing checks is not the whole task: follow any requested technique or manual
+experiment too. In `PROGRESS.md`, tick checks when the required checks pass,
+task review after reviewing the code, and mentor explanation after discussing it.
+Optional extension checks may stay unfinished.
+
+## When you finish a file
+
+1. Save, then type `:r` and `main` in the **same GHCi session**. Check that
+   every required task passes; optional extension checks can stay unfinished.
+2. Review the requested technique and any manual experiments with your mentor.
+   Passing tests alone does not finish those tasks.
+3. Update the appropriate boxes in `PROGRESS.md` by hand. Leave anything not
+   yet reviewed or explained unchecked; arrange that review with your mentor.
+4. Save your answers and progress. If you use Git, commit them in your own
+   learning repository. There is no submit command or automatic upload.
+5. Load the next file in GHCi. For example, after Set 1 A:
+
+   ```text
+   :load src/Set01/B_TypedHoles.hs
+   main
+   ```
+
+   Open that file in your editor and continue. You do not need to restart
+   GHCi, regenerate files, or run the maintainer scripts.
+
+## Next
+
+Follow [REQUIRED_PATH.md](REQUIRED_PATH.md) for module order.
+For study habits and help when stuck, see [LEARNER_GUIDE.md](LEARNER_GUIDE.md).
+Leave the test helpers in `src/Lhbe/`, each module's `main`, and its
+`-- $> main` comment unchanged.

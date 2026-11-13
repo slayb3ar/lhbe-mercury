@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run in a freshly generated disposable workspace via check.py."""
 import json
+import re
 from pathlib import Path
 import subprocess
 import unittest
@@ -104,8 +105,44 @@ class HarnessTests(unittest.TestCase):
         self.assertIn("-- MANUAL i:", whole)
         self.assertIn("-- MANUAL j:", whole)
 
-    def test_checked_decimal_boundaries(self):
+    def test_prerequisites_are_taught_in_place(self):
+        learner = ROOT / "learner"
+        orientation = (learner / "ORIENTATION.md").read_text()
+        self.assertNotIn("## Bridge:", orientation)
+        self.assertNotIn("countItems", orientation)
+        self.assertNotIn("newtype", orientation)
+        self.assertNotIn("## Retrieval", orientation)
+        self.assertIn("## Daily practice", (learner / "LEARNER_GUIDE.md").read_text())
+        maybe = (learner / "src/Set02/E_Maybe.hs").read_text()
+        self.assertLess(maybe.index("countItems ::"), maybe.index("safeHead ::"))
+        monoid = (learner / "src/Set06/C_SemigroupMonoid.hs").read_text()
+        self.assertLess(monoid.index("ticketNumber ::"), monoid.index("newtype Money"))
+
+    def test_learner_documentation_workflow(self):
+        learner = ROOT / "learner"
+        readme = (learner / "README.md").read_text()
+        self.assertIn("Saving alone does not reload or run checks", readme)
+        self.assertIn("## When you finish a file", readme)
+        self.assertIn("same GHCi session", readme)
+        self.assertIn(":load src/Set01/B_TypedHoles.hs", readme)
+        self.assertIn("There is no submit command or automatic upload", readme)
+        self.assertIn("Update this file by hand", (learner / "PROGRESS.md").read_text())
+        self.assertNotIn("| Day |", (learner / "REQUIRED_PATH.md").read_text())
+        for path in learner.glob("*.md"):
+            for target in re.findall(r"\]\(([^)]+)\)", path.read_text()):
+                if not target.startswith(("https://", "http://", "#")):
+                    self.assertTrue((path.parent / target.split("#")[0]).is_file(), (path, target))
+        setup = subprocess.run(["bash", "./check-setup.sh"], cwd=learner,
+                               text=True, capture_output=True, timeout=10)
+        self.assertEqual(setup.returncode, 0, setup.stdout + setup.stderr)
+        self.assertIn("./run-fallback.sh Set00.A_Values", setup.stdout)
+        self.assertNotIn("Next: ./run.sh", setup.stdout)
+        self.assertNotIn("ghciwatch", setup.stdout)
+
+    def test_given_examples_and_decimal_boundaries(self):
         expressions = [
+            ("Set02.E_Maybe", 'countItems ([] :: [Bool]) == 0 && countItems [True, False] == 2'),
+            ("Set06.C_SemigroupMonoid", 'ticketNumber (TicketId 7) == 7'),
             ("Lhbe.Parse", 'decimalInt (show (toInteger (maxBound :: Int) + 1)) == Nothing && decimalInt (show (maxBound :: Int)) == Just maxBound && decimalInt "" == Nothing && decimalInt "-1" == Nothing'),
             ("Set06.B_AmbiguousTypes", 'not (looksLikeInt (show (toInteger (maxBound :: Int) + 1)))'),
             ("Set10.C_DesignStacks", 'runParser number (show (toInteger (maxBound :: Int) + 1)) == Nothing'),

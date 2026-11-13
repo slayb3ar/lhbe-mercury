@@ -71,7 +71,7 @@ Shaky: start at **Set 4**. Solid here, but unfamiliar with records: **Set 5**.
 | --- | --- | --- |
 | Tooling | Select module, reload, run main, use Hoogle by type, read a hole/type error | ORIENTATION + Set1 before other work |
 | Records | Define and update a small record without mutating the original | Set05.A; earlier data modules if constructors are unclear |
-| Folds | Trace foldr on empty and three-element input; change the step | Set07.A with list recursion bridge |
+| Folds | Trace foldr on empty and three-element input; change the step | Set07.A; revisit the list recursion example in Set02.E if needed |
 | Applicative | Combine two Maybe inputs; predict absence and explain independence | Set08.A after Functor |
 | Effects | Sequence dependent IO and explain failure effects remaining done | Sets02.D/03.D then 09/10 as needed |
 

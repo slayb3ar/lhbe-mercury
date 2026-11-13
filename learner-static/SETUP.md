@@ -1,66 +1,60 @@
 # Setup
 
-Maintainer verification: GHC 9.12.4, cabal-install 3.16.1.0.
-Other compiler versions are not yet supported by the starter expectations.
-Dependencies are base and transformers (not just base); see lhbe.cabal.
-The ten-business-day target is a pilot hypothesis, not a guarantee.
+Run these commands in the folder containing this file. If you cloned the
+whole course repository, first run `cd learner`.
 
-## Install
+## 1. Install the tools
 
-Install GHCup using https://www.haskell.org/ghcup/, then:
+You need **GHC 9.12.4** and **Cabal 3.16.1.0**.
+If they are already installed, skip to step 2.
+
+Install GHCup from https://www.haskell.org/ghcup/, then run in your terminal:
+
 ```sh
 ghcup install ghc 9.12.4
 ghcup set ghc 9.12.4
 ghcup install cabal 3.16.1.0
 ghcup set cabal 3.16.1.0
+```
+
+These are the course's tested tool versions. Installation on a fresh machine
+has not yet been verified; ask your mentor if it fails.
+
+## 2. Check them
+
+```sh
 ./check-setup.sh
 ```
-These GHCup installation commands have not been tested on a clean machine.
-Allow Cabal to initialize its index if requested; do not replace your source
-tree or regenerate exercises to fix setup.
 
-## Selected-module GHCi workflow (fallback)
+GHC and Cabal are required. You do **not** need ghciwatch.
+The course uses `base` and `transformers`; Cabal handles dependencies.
+If Cabal asks for a package index, run `cabal update` and retry.
 
-From this learner directory:
-```sh
-./run-fallback.sh Set00.A_Values
-```
-The argument defaults to Set00.A_Values. At the GHCi prompt:
-```text
-main
-:r
-main
-:load src/Set00/B_Functions.hs
-main
-:t triple
-:quit
-```
-Save in your editor before :r. :load switches the selected module; typing
-main after loading runs that module's checks. Not every manual learning task
-is checked by main. Keep editor and terminal side by side.
-After a failed reload, repair the first error, save, and :r again.
-Use :load again if the prompt has lost the intended module context.
+## 3. Try the walkthrough
 
-If an exercise hangs, press Ctrl-C. If the prompt does not return, terminate
-the terminal session, repair the looping definition, and restart this command.
-Do not keep waiting indefinitely. The maintainer verifier has a 45-second
-per-module bound; interactive GHCi does not.
+Continue to [ORIENTATION.md](ORIENTATION.md), then return to
+[README.md](README.md) to start the exercises.
 
-## Optional watcher — release gate still open
+## Commands to keep handy
 
-Install using https://mercurytechnologies.github.io/ghciwatch/install.html
-and run ./run.sh. The actual installation and save-to-test workflow have
-NOT been verified here: ghciwatch was unavailable. Prefer the selected-module
-fallback until the maintainer completes the watcher acceptance matrix.
+Run `./run-fallback.sh Set01.A_TypeSignatures` in your terminal to start GHCi.
+Despite its name, this is the normal runner for now.
 
-Watcher acceptance must cover initial load, save-triggered checks, type-error
-recovery, typed holes, switching files, and interrupt/restart after a hang.
-Do not interpret successful GHC-only verification as evidence for this loop.
+At the **GHCi prompt**:
 
-## Troubleshooting
+| Command | What it does |
+| --- | --- |
+| `:r` | Reload after saving your file. |
+| `main` | Run the current module's checks. |
+| `:load src/Set01/B_TypedHoles.hs` | Switch to the next exercise file. |
+| `:quit` | Leave GHCi. |
 
-- Missing command: restart your shell after installation; inspect ghc --version
-  and cabal --version.
-- A check marked [!] may be intentional starter code. Read its instructions;
-  do not dismiss a new [!] after your changes.
-- A green test is only one of three progress gates; see ORIENTATION.md.
+After a type error, fix the first error, save, then try `:r` again.
+If GHCi loses the selected module, select it again with `:load`.
+
+If an exercise hangs, try Ctrl-C. If that does not return to the prompt,
+close the terminal session, fix the looping code, and restart the runner.
+This interactive recovery has not yet been verified.
+
+The optional `run.sh` watcher is experimental and unverified.
+Use the runner above; do not rely on checks running automatically on save.

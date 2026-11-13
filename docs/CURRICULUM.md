@@ -9,10 +9,12 @@ is established about learner completion time. Compilation and regressions
 have been checked on GHC 9.12.4; no set has a completed learner pilot.
 
 Required-path overlay: learner-static/REQUIRED_PATH.md is authoritative for
-required versus extension work and the proposed daily budget. Set 0 is a
+required versus extension work. The proposed daily budget is in ROLLOUT.md. Set 0 is a
 separate prerequisite path. Set04.E and Set07.C plus all labelled Stretch
 tasks are mentor-assigned extensions; all other non-stretch tasks are required.
-ORIENTATION.md precedes discovery work and supplies the list/newtype bridges.
+ORIENTATION.md covers getting started before discovery work. Prerequisite
+examples are taught in place: list patterns/recursion in Set02.E and
+newtype/type synonyms in Set06.C.
 The full existing curriculum below is retained, not expanded with more drills.
 
 **Status key:** Written = authored (historical table labels below).
