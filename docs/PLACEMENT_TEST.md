@@ -69,7 +69,7 @@ Shaky: start at **Set 4**. Solid here, but unfamiliar with records: **Set 5**.
 
 | Gate | Observe unaided | If missing |
 | --- | --- | --- |
-| Tooling | Select module, reload, run main, use Hoogle by type, read a hole/type error | ORIENTATION + Set1 before other work |
+| Tooling | Select module, reload, run main, use Hoogle by type, read a hole/type error | Learner README tooling walkthrough + Set1 before other work |
 | Records | Define and update a small record without mutating the original | Set05.A; earlier data modules if constructors are unclear |
 | Folds | Trace foldr on empty and three-element input; change the step | Set07.A; revisit the list recursion example in Set02.E if needed |
 | Applicative | Combine two Maybe inputs; predict absence and explain independence | Set08.A after Functor |

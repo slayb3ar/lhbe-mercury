@@ -44,7 +44,7 @@ Test the recovery mechanism, do not merely document Ctrl-C and assume it works.
 
 ## Ten-day proposal
 
-Required/extension rules live in learner-static/REQUIRED_PATH.md. Keep this
+Required/extension rules live in learner-static/README.md#exercise-order. Keep this
 planning schedule here, out of the learner's getting-started instructions.
 Set 0 is prerequisite work outside the clock.
 

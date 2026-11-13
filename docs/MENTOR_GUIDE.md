@@ -39,6 +39,10 @@ Reserve ten minutes daily for unaided retrieval from the previous day and
 revisit one topic after 2–3 days. Record hints and mentor minutes. Give direct
 help for tooling blockers rather than turning setup into a guessing exercise.
 
+Before Set 7 D, demonstrate `:kind Maybe`, `:kind Either`, and
+`:kind (Either String)`: Functor expects `Type -> Type`. This fills the
+prerequisite when the optional Set 7 C is not assigned.
+
 ## Call format (30 minutes)
 
 1. **Open (3 min).** Ask what's on their mind. Let them lead. Their

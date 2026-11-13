@@ -77,9 +77,9 @@ class HarnessTests(unittest.TestCase):
         finally:
             scratch.unlink(missing_ok=True)
 
-    def test_actual_fallback_selection_reload_switch(self):
+    def test_actual_runner_selection_reload_switch(self):
         result = subprocess.run(
-            ["bash", "./run-fallback.sh", "Set00.A_Values"],
+            ["bash", "./run.sh", "Set00.A_Values"],
             input="main\n:r\nmain\n:load src/Set00/B_Functions.hs\nmain\n:quit\n",
             cwd=ROOT / "learner", text=True, stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT, timeout=90,
@@ -89,7 +89,7 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(result.stdout.count("RESULT: 0/28 passed, 28 not done yet"), 1, result.stdout)
         self.assertNotIn("Failed,", result.stdout)
         for name in ("../solutions", "Missing", "Set00.A_Values;main"):
-            invalid = subprocess.run(["bash", "./run-fallback.sh", name], cwd=ROOT / "learner", capture_output=True, timeout=5)
+            invalid = subprocess.run(["bash", "./run.sh", name], cwd=ROOT / "learner", capture_output=True, timeout=5)
             self.assertEqual(invalid.returncode, 2)
 
     def test_learner_package_separation(self):
@@ -107,12 +107,10 @@ class HarnessTests(unittest.TestCase):
 
     def test_prerequisites_are_taught_in_place(self):
         learner = ROOT / "learner"
-        orientation = (learner / "ORIENTATION.md").read_text()
-        self.assertNotIn("## Bridge:", orientation)
-        self.assertNotIn("countItems", orientation)
-        self.assertNotIn("newtype", orientation)
-        self.assertNotIn("## Retrieval", orientation)
-        self.assertIn("## Daily practice", (learner / "LEARNER_GUIDE.md").read_text())
+        readme = (learner / "README.md").read_text()
+        self.assertNotIn("## Bridge:", readme)
+        self.assertNotIn("countItems", readme)
+        self.assertNotIn("newtype", readme)
         maybe = (learner / "src/Set02/E_Maybe.hs").read_text()
         self.assertLess(maybe.index("countItems ::"), maybe.index("safeHead ::"))
         monoid = (learner / "src/Set06/C_SemigroupMonoid.hs").read_text()
@@ -127,7 +125,12 @@ class HarnessTests(unittest.TestCase):
         self.assertIn(":load src/Set01/B_TypedHoles.hs", readme)
         self.assertIn("There is no submit command or automatic upload", readme)
         self.assertIn("Update this file by hand", (learner / "PROGRESS.md").read_text())
-        self.assertNotIn("| Day |", (learner / "REQUIRED_PATH.md").read_text())
+        self.assertEqual({p.name for p in learner.rglob("*.md")}, {"README.md", "PROGRESS.md"})
+        self.assertNotIn("| Day |", readme)
+        for retired in ("SETUP.md", "ORIENTATION.md", "REQUIRED_PATH.md", "LEARNER_GUIDE.md"):
+            self.assertNotIn(retired, readme)
+        self.assertIn("## 1. Set up once", readme)
+        self.assertIn("## Exercise order", readme)
         for path in learner.glob("*.md"):
             for target in re.findall(r"\]\(([^)]+)\)", path.read_text()):
                 if not target.startswith(("https://", "http://", "#")):
@@ -135,9 +138,14 @@ class HarnessTests(unittest.TestCase):
         setup = subprocess.run(["bash", "./check-setup.sh"], cwd=learner,
                                text=True, capture_output=True, timeout=10)
         self.assertEqual(setup.returncode, 0, setup.stdout + setup.stderr)
-        self.assertIn("./run-fallback.sh Set00.A_Values", setup.stdout)
-        self.assertNotIn("Next: ./run.sh", setup.stdout)
+        self.assertIn("./run.sh Set00.A_Values", setup.stdout)
+        self.assertFalse((learner / "run-fallback.sh").exists())
+        self.assertNotIn("run-fallback.sh", readme)
+        self.assertIn("ghciwatch", (learner / "run-watch.sh").read_text())
         self.assertNotIn("ghciwatch", setup.stdout)
+        self.assertIn("README.md", setup.stdout)
+        self.assertNotIn("ORIENTATION.md", setup.stdout)
+        self.assertNotIn("SETUP.md", setup.stdout)
 
     def test_given_examples_and_decimal_boundaries(self):
         expressions = [

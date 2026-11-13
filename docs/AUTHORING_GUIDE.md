@@ -53,7 +53,8 @@ See [VERIFICATION.md](VERIFICATION.md) for details and supported dependencies.
 Use a short introduction, worked example, ordered tasks, mentor prompts,
 then `main :: IO ()` with checks and a final `-- $> main` comment.
 Put prerequisite examples in the module that needs them, not in orientation.
-Keep the required path in `learner-static/REQUIRED_PATH.md` up to date.
+Keep exercise order in `learner-static/README.md#exercise-order` up to date.
+The learner package has only two Markdown files: README.md and PROGRESS.md.
 
 ```haskell
 -- - [ ] **a** Describe the task.
@@ -94,7 +95,8 @@ Give mentors their materials separately.
 
 The optional watcher remains unverified. Its install instructions are at
 https://mercurytechnologies.github.io/ghciwatch/install.html; its command is
-`cd learner && ./run.sh`. Test the complete workflow in
+`cd learner && ./run-watch.sh`. The normal interactive runner is `./run.sh`.
+Test the complete watcher workflow in
 [ROLLOUT.md](ROLLOUT.md) before recommending it to learners.
 
 Other maintainer references (not required learner reading):

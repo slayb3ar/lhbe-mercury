@@ -2,7 +2,7 @@
 
 Update this file by hand: change `[ ]` to `[x]`. Running checks does not tick boxes or save progress here. Do not regenerate it while learning.
 
-For each required module: tick Checks after its required checks pass; Task reviewed after checking the requested technique and manual tasks; Explained to mentor after demonstrating understanding. Extensions may stay unfinished. See REQUIRED_PATH.md.
+For each required module: tick Checks after its required checks pass; Task reviewed after checking the requested technique and manual tasks; Explained to mentor after demonstrating understanding. Extensions may stay unfinished. See README.md#exercise-order.
 
 | Module | Checks | Task reviewed | Explained to mentor |
 | --- | --- | --- | --- |

@@ -8,11 +8,11 @@ modules that depend on our private codebase (see `DOMAIN_MODULES.md`). Nothing
 is established about learner completion time. Compilation and regressions
 have been checked on GHC 9.12.4; no set has a completed learner pilot.
 
-Required-path overlay: learner-static/REQUIRED_PATH.md is authoritative for
+Required-path overlay: learner-static/README.md#exercise-order is authoritative for
 required versus extension work. The proposed daily budget is in ROLLOUT.md. Set 0 is a
 separate prerequisite path. Set04.E and Set07.C plus all labelled Stretch
 tasks are mentor-assigned extensions; all other non-stretch tasks are required.
-ORIENTATION.md covers getting started before discovery work. Prerequisite
+The learner README covers setup and a tooling walkthrough before discovery work. Prerequisite
 examples are taught in place: list patterns/recursion in Set02.E and
 newtype/type synonyms in Set06.C.
 The full existing curriculum below is retained, not expanded with more drills.
