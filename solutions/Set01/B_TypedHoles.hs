@@ -11,9 +11,11 @@
 -- followed by a list of "Valid hole fits include ...". That is GHC doing your
 -- type reasoning for you. Read the type, decide what fits, fill the hole.
 --
--- Each exercise gives you a starting expression with holes. Type it in as
--- your answer, read the holes, then replace them to match the goal. Holes
--- are only temporary: your final answer must have none left.
+-- In exercises a-e and g, put the starting expression in the named
+-- definition, read the hole warnings, then fill the holes to match the goal.
+-- Exercise f is different: inspect a temporary definition, then report the
+-- hole's type as text. Follow its steps below.
+-- Holes are only temporary: your final answers must have none left.
 --
 -- This module defers typed-hole errors, so an unfinished exercise shows its
 -- hole details as a warning and the rest of the module still runs.
@@ -73,15 +75,44 @@ exD = zip [1, 2] "ab"
 exE :: Int -> Int
 exE x = addOne (double x)
 
--- - [ ] **f** What is the type of the hole in @map _ ["a", "bb"] :: [Int]@?
--- Put that expression in a scratch definition, read the hole, and write the
--- hole's type here as a String, for example "Int -> Bool".
+-- - [ ] **f** Report a hole's type as text; do NOT put the map expression
+-- in exF. This task asks what GHC reports, not for a completed computation.
+--
+-- 1. Temporarily add these two lines at the top level of this module
+--    (without the leading comment markers):
+--
+-- > probeF :: [Int]
+-- > probeF = map _ ["a", "bb"]
+--
+-- 2. Reload the module and find the warning for probeF. Read the type after
+--    "Found hole: _ ::". Report the hole's type, NOT probeF's result [Int].
+-- 3. Replace exF = todo below with exF = "...", putting that type inside
+--    the quotes. For example, a hole reported as Bool -> Bool would be
+--    written "Bool -> Bool". That is a formatting example, not this answer.
+-- 4. Delete the temporary probeF signature and definition.
+--
+-- exF has type String because your answer is TEXT describing a type.
 exF :: String
 exF = "String -> Int"
 
--- - [ ] **g** Goal: [[2, 4], [6]]. Start from: @exG = map _ [[1, 2], [3]]@
--- Then fill the hole with something that has its own hole. Read each hole in
--- turn.
+-- - [ ] **g** Double every number, keeping the nested list structure.
+-- Goal: [[2, 4], [6]]. Work through these stages in the exG definition below;
+-- keep its existing signature and use only one exG definition at a time.
+--
+-- 1. Replace exG = todo with:
+--
+-- > exG = map _ [[1, 2], [3]]
+--
+-- Reload and read the hole's type. The outer map processes one INNER LIST
+-- at a time, so the missing function must transform a whole inner list.
+-- 2. To process the numbers inside each list, replace the hole with map _:
+--
+-- > exG = map (map _) [[1, 2], [3]]
+--
+-- Reload and read the NEW hole's type. This inner map processes one NUMBER
+-- at a time. Notice how the missing function's input and output changed.
+-- 3. Replace the remaining underscore with a helper from this module that
+-- produces the requested result. Run main to check; leave no holes.
 exG :: [[Int]]
 exG = map (map double) [[1, 2], [3]]
 
