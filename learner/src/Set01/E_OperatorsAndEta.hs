@@ -12,8 +12,26 @@
 -- > (`div` 2)    -- \\x -> x `div` 2
 -- > ("Hi " ++)   -- \\x -> "Hi " ++ x
 --
--- Sections slot straight into @map@: @map (+ 1) [1, 2, 3]@. One gotcha:
--- @(- 1)@ is the NUMBER negative one, not a section. Use @subtract 1@.
+-- A section is still a function: it needs one more value before it can
+-- produce a result. For example, @(`div` 2) 7@ gives @3@.
+-- @map@ supplies each list element to that function and collects the results:
+--
+-- > map (+ 1) [1, 2, 3]    -- [2, 3, 4]
+--
+-- One gotcha: @(- 1)@ is the NUMBER negative one, not a section.
+-- Use @subtract 1@ instead. Its argument order can be surprising:
+-- @subtract 1 5@ means @5 - 1@. So @subtract 1@ waits for a number
+-- and takes one away from it; @(`subtract` 1)@ does the opposite.
+--
+-- @filter@ works differently from @map@: its function asks a yes/no
+-- question about each element. A @True@ result means keep the ORIGINAL
+-- element; @False@ means discard it. It does not return a list of Bools.
+-- A lambda names the element being checked:
+--
+-- > filter (\\x -> x > 2) [1, 2, 3, 4]    -- [3, 4]
+--
+-- Read @\\x -> x > 2@ as "given one element, call it x; is x greater
+-- than two?" The lambda checks; filter does the keeping.
 --
 -- /Eta reduction/ removes an argument that appears on both sides:
 --
@@ -66,6 +84,9 @@ subtractTen :: [Int] -> [Int]
 subtractTen = todo
 
 -- - [ ] **e** Keep the multiples of three. Use `filter` and a lambda.
+-- For each number x, check whether @x `mod` 3 == 0@. The check returns
+-- a Bool; filter keeps x when that Bool is True. Preserve input order.
+-- @(`mod` 3)@ alone is a function, not a remainder to compare with zero.
 multiplesOfThree :: [Int] -> [Int]
 multiplesOfThree = todo
 
@@ -78,15 +99,49 @@ isVowel = todo
 -- Exercises: defining an operator
 -- ---------------------------------------------------------------------
 
+-- Normally the function comes first: @double 5@ gives @10@.
+-- We want a new spelling with the value first: @5 |> double@.
+-- These must mean exactly the same thing. The symbols @|>@ have no
+-- built-in behaviour: exercise g is where YOU give them that meaning.
+-- This is ordinary function application, not IO or a special kind of list.
+--
+-- An operator can be defined with its arguments on either side:
+--
+-- > infixl 6 <+>
+-- > (<+>) :: Int -> Int -> Int
+-- > left <+> right = left + right
+--
+-- Here @<+>@ is the function name; left and right name its arguments.
+-- For @|>@, the left argument will be a value and the right a FUNCTION.
+--
+-- The declaration below controls grouping, not what the operator does.
+-- @infixl@ means a chain groups to the left:
+-- @x |> f |> g@ means @(x |> f) |> g@, or @g (f x)@.
+-- The low precedence (1) lets function arguments stay together:
+-- @xs |> map double@ means @xs |> (map double)@.
 infixl 1 |>
 
--- - [ ] **g** Define the "pipe" operator: @x |> f@ applies f to x. It lets
--- you read a chain of steps left to right.
+-- - [ ] **g** Define the "pipe" operator: @x |> f@ must mean @f x@.
+-- Read the type below as: take a value of type a, then a function from
+-- a to b, and return its result of type b. The result type may differ:
+-- @5 |> double@ should give @10@; @"abc" |> length@ should give @3@.
+-- Start the definition with @x |> f = ...@. On the right, apply f to x.
+-- Do not use map: this operator passes ONE value (which might be a list).
 (|>) :: a -> (a -> b) -> b
 (|>) = todo
 
--- - [ ] **h** Add one to each number, then keep the even ones, written as a
--- chain with |>. Do not use any brackets around the whole chain.
+-- - [ ] **h** Use your operator from g to add one to each number, then
+-- keep the even results. Start with @pipeline xs = xs |> ... |> ...@.
+-- Replace the first dots with a function that transforms the whole list
+-- (map with an add-one section), and the second with a function that keeps
+-- even numbers (filter with even). The list flows through both steps:
+--
+-- > [1, 2, 3, 4]  -- input
+-- > [2, 3, 4, 5]  -- after adding one to each number
+-- > [2, 4]        -- after keeping the even numbers
+--
+-- Do not put parentheses around the whole chain. Parentheses around a
+-- section, such as @(+ 1)@, are still needed.
 pipeline :: [Int] -> [Int]
 pipeline = todo
 
