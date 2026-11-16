@@ -1,31 +1,32 @@
--- | Set 1, Module E: Operators, sections and eta reduction
---
--- Operators like @+@ and @++@ are just functions written between their
--- arguments. Any two-argument function can be used the same way with
--- backticks: @17 `div` 5@ means @div 17 5@.
---
--- A /section/ gives an operator only one of its arguments, giving a
--- function waiting for the other:
---
--- > (+ 1)        -- \\x -> x + 1
--- > (2 *)        -- \\x -> 2 * x
--- > (`div` 2)    -- \\x -> x `div` 2
--- > ("Hi " ++)   -- \\x -> "Hi " ++ x
---
--- Sections slot straight into @map@: @map (+ 1) [1, 2, 3]@. One gotcha:
--- @(- 1)@ is the NUMBER negative one, not a section. Use @subtract 1@.
---
--- /Eta reduction/ removes an argument that appears on both sides:
---
--- > sumAll xs = sum xs     -- the long way
--- > sumAll    = sum        -- same function
---
--- The tests cannot tell the two apart. Your mentor will check the code, so
--- do the reduction and leave no unused names behind.
---
--- You can also define your own operators. Their name is made of symbols,
--- and you declare how tightly they bind with @infixl@/@infixr@ plus a
--- number.
+{- | Set 1, Module E: Operators, sections and eta reduction
+
+Operators like @+@ and @++@ are just functions written between their
+arguments. Any two-argument function can be used the same way with
+backticks: @17 `div` 5@ means @div 17 5@.
+
+A /section/ gives an operator only one of its arguments, giving a
+function waiting for the other:
+
+> (+ 1)        -- \\x -> x + 1
+> (2 *)        -- \\x -> 2 * x
+> (`div` 2)    -- \\x -> x `div` 2
+> ("Hi " ++)   -- \\x -> "Hi " ++ x
+
+Sections slot straight into @map@: @map (+ 1) [1, 2, 3]@. One gotcha:
+@(- 1)@ is the NUMBER negative one, not a section. Use @subtract 1@.
+
+/Eta reduction/ removes an argument that appears on both sides:
+
+> sumAll xs = sum xs     -- the long way
+> sumAll    = sum        -- same function
+
+The tests cannot tell the two apart. Your mentor will check the code, so
+do the reduction and leave no unused names behind.
+
+You can also define your own operators. Their name is made of symbols,
+and you declare how tightly they bind with @infixl@/@infixr@ plus a
+number.
+-}
 module Set01.E_OperatorsAndEta where
 
 import Lhbe.Check
@@ -48,31 +49,31 @@ incrementAll = map (+ 1)
 -- - [ ] **a** Halve every number (whole-number division) using a section
 -- with backticks.
 halveAll :: [Int] -> [Int]
-halveAll = todo
+halveAll xs = map (`div` 2) xs
 
 -- - [ ] **b** Put an exclamation mark after every String, using a section
 -- of ++.
 exclaimAll :: [String] -> [String]
-exclaimAll = todo
+exclaimAll xs = map (++ "!") xs
 
 -- - [ ] **c** Put "Hello, " in front of every String, using a section of ++.
 -- It is not the same section as the last one. Why?
 greetAll :: [String] -> [String]
-greetAll = todo
+greetAll xs = map ("Hello, " ++) xs
 
 -- - [ ] **d** Subtract ten from every number. Beware: @(- 10)@ is not a
 -- section.
 subtractTen :: [Int] -> [Int]
-subtractTen = todo
+subtractTen xs = map (subtract 10) xs
 
 -- - [ ] **e** Keep the multiples of three. Use `filter` and a lambda.
 multiplesOfThree :: [Int] -> [Int]
-multiplesOfThree = todo
+multiplesOfThree xs = filter (\x -> x `mod` 3 == 0) xs
 
 -- - [ ] **f** Is the character a vowel (a, e, i, o, u)? Use `elem` in
 -- backticks.
 isVowel :: Char -> Bool
-isVowel = todo
+isVowel c = c `elem` ['a', 'e', 'i', 'o', 'u']
 
 -- ---------------------------------------------------------------------
 -- Exercises: defining an operator
@@ -83,12 +84,12 @@ infixl 1 |>
 -- - [ ] **g** Define the "pipe" operator: @x |> f@ applies f to x. It lets
 -- you read a chain of steps left to right.
 (|>) :: a -> (a -> b) -> b
-(|>) = todo
+x |> f = f x
 
 -- - [ ] **h** Add one to each number, then keep the even ones, written as a
 -- chain with |>. Do not use any brackets around the whole chain.
 pipeline :: [Int] -> [Int]
-pipeline = todo
+pipeline xs = xs |> map (+ 1) |> filter even
 
 -- ---------------------------------------------------------------------
 -- Exercises: eta reduction (the tests pass either way; your mentor checks
@@ -97,44 +98,44 @@ pipeline = todo
 
 -- - [ ] **i** Eta-reduce: remove @xs@.
 sumAll :: [Int] -> Int
-sumAll xs = sum xs
+sumAll = sum
 
 -- - [ ] **j** Eta-reduce: remove @xs@.
 lengthsOfAll :: [String] -> [Int]
-lengthsOfAll xs = map length xs
+lengthsOfAll = map length
 
 -- - [ ] **k** Eta-reduce as far as you can without anything new. Hint: you
 -- can remove one argument but not both.
 addToAll :: Int -> [Int] -> [Int]
-addToAll n xs = map (+ n) xs
+addToAll n = map (+ n)
 
 -- - [ ] **l** Eta-reduce: remove @xs@.
 keepEvens :: [Int] -> [Int]
-keepEvens xs = filter even xs
+keepEvens = filter even
 
 -- - [ ] **m** Eta-reduce: remove @s@. It uses `isVowel` from exercise f.
 vowelsOnly :: String -> String
-vowelsOnly s = filter isVowel s
-
+vowelsOnly = filter isVowel
 
 main :: IO ()
 main =
-  runChecks "Set 1 / E_OperatorsAndEta"
-    [ check "a" [5, 3] (halveAll [10, 7])
-    , check "b" ["hi!", "yo!"] (exclaimAll ["hi", "yo"])
-    , check "c" ["Hello, Ada", "Hello, Bo"] (greetAll ["Ada", "Bo"])
-    , check "d" [5, -7] (subtractTen [15, 3])
-    , check "e" [3, 6, 9] (multiplesOfThree [1, 3, 4, 6, 9, 10])
-    , check "f" True (isVowel 'e')
-    , check "f (consonant)" False (isVowel 'z')
-    , check "g" 10 (5 |> double)
-    , check "g (string)" 3 ("abc" |> length)
-    , check "h" [2, 4] (pipeline [1, 2, 3, 4])
-    , check "i" 6 (sumAll [1, 2, 3])
-    , check "j" [1, 2] (lengthsOfAll ["a", "bb"])
-    , check "k" [3, 4] (addToAll 2 [1, 2])
-    , check "l" [2, 4] (keepEvens [1, 2, 3, 4])
-    , check "m" "aei" (vowelsOnly "bacedif")
-    ]
+    runChecks
+        "Set 1 / E_OperatorsAndEta"
+        [ check "a" [5, 3] (halveAll [10, 7])
+        , check "b" ["hi!", "yo!"] (exclaimAll ["hi", "yo"])
+        , check "c" ["Hello, Ada", "Hello, Bo"] (greetAll ["Ada", "Bo"])
+        , check "d" [5, -7] (subtractTen [15, 3])
+        , check "e" [3, 6, 9] (multiplesOfThree [1, 3, 4, 6, 9, 10])
+        , check "f" True (isVowel 'e')
+        , check "f (consonant)" False (isVowel 'z')
+        , check "g" 10 (5 |> double)
+        , check "g (string)" 3 ("abc" |> length)
+        , check "h" [2, 4] (pipeline [1, 2, 3, 4])
+        , check "i" 6 (sumAll [1, 2, 3])
+        , check "j" [1, 2] (lengthsOfAll ["a", "bb"])
+        , check "k" [3, 4] (addToAll 2 [1, 2])
+        , check "l" [2, 4] (keepEvens [1, 2, 3, 4])
+        , check "m" "aei" (vowelsOnly "bacedif")
+        ]
 
 -- $> main
