@@ -1,23 +1,40 @@
 -- | Set 1, Module C: Hoogle
 --
--- Hoogle (https://hoogle.haskell.org) searches Haskell libraries by name OR
--- BY TYPE. Searching by type is the superpower: if you know what goes in and
--- what comes out, Hoogle finds the function.
+-- Hoogle (https://hoogle.haskell.org) searches Haskell libraries by name,
+-- type, and words in documentation. Use it to discover candidates, then
+-- read their documentation to decide whether they do what you need.
 --
--- Example: you need a function that takes a list and gives back its length.
--- Search @[a] -> Int@. Among the results you will see @length@.
+-- The signatures below describe how WE want to use a function. They are
+-- useful search queries, not necessarily the exact types shown in results.
+-- Library functions often have more general types. For example, searching
+-- @[a] -> Int@ can lead to length, whose type is:
 --
--- Each exercise below gives a type and a description. Search the type on
--- Hoogle, look through the results, and pick the function that does what the
--- description says. Several functions often share one type, so read the
--- descriptions. Then use it as your answer. Imports are already at the top.
+-- > length :: Foldable t => t a -> Int
 --
--- Try these Hoogle skills as you go:
+-- Read this as: count the elements in a container t that supports folding.
+-- Lists are one such container, so length works with our list signature.
+-- You do not need to understand folding yet to use this specialization.
+-- A lowercase letter such as a stands for a type, used consistently;
+-- constraints before => describe capabilities that type must support.
+-- For example, Ord a means values of type a can be compared for ordering.
+-- String and [Char] are two spellings of the same type.
 --
--- * search by type with letters for unknown types (@a@, @b@);
--- * read the one-line description on each result;
--- * click through to see the full docs and examples;
--- * if nothing matches directly, combine two functions.
+-- Search workflow:
+--
+-- 1. Try the requested signature (without the function name or ::).
+--    Hoogle can return more general matches; do not require identical text.
+-- 2. If the results are unhelpful, replace a concrete type with a type
+--    variable, or try words from the task's description. Result order and
+--    available packages can vary; no particular ranking is required.
+-- 3. Open the candidate's docs. Check its behaviour, argument order, module,
+--    and restrictions such as requiring a nonempty list. A matching type
+--    alone does not guarantee the right behaviour.
+-- 4. Replace todo with the function you found, keeping the given signature.
+--    The required imports are already below. Run main to check examples;
+--    passing them is not a substitute for reading the docs.
+--
+-- Each task states the requested use and suggests a search. Task j combines
+-- a library function with list syntax, explained there.
 module Set01.C_Hoogle where
 
 import Data.Char
@@ -29,8 +46,10 @@ import Lhbe.Check
 -- Worked example (done for you)
 -- ---------------------------------------------------------------------
 
--- Type: @[a] -> Int@. Description: "How many elements?"
--- Hoogle search @[a] -> Int@ gives 'length' near the top.
+-- Requested use: count the elements of a list. Search: [a] -> Int
+-- Read the docs for length, even if its displayed type mentions Foldable.
+-- Specializing the container to lists gives the signature below.
+-- For example, exampleCount "abc" is 3 and exampleCount [] is 0.
 exampleCount :: [a] -> Int
 exampleCount = length
 
@@ -38,56 +57,90 @@ exampleCount = length
 -- Exercises
 -- ---------------------------------------------------------------------
 
--- - [ ] **a** Type @[Int] -> Int@. The biggest number in the list.
+-- - [ ] **a** Return the biggest number in a NONEMPTY list of Int.
+-- Try searching [Int] -> Int; if needed, try [a] -> a or "largest element".
+-- The candidate may support other ordered types and containers as well.
+-- Read its empty-list warning: this task only requires nonempty inputs.
+-- For example, [3, 9, 2] gives 9 and [-5, -1, -7] gives -1.
 exA :: [Int] -> Int
 exA = todo
 
--- - [ ] **b** Type @[a] -> [a]@. The same elements in the opposite order.
+-- - [ ] **b** Return the same list elements in the opposite order.
+-- Search: [a] -> [a]. An empty list should stay empty.
 exB :: [a] -> [a]
 exB = todo
 
--- - [ ] **c** Type @Int -> [a] -> [a]@. The first n elements.
+-- - [ ] **c** Return the first n elements of a list, preserving order.
+-- Search: Int -> [a] -> [a]. If n exceeds the length, return the whole
+-- list; if n is zero or negative, return an empty list. Check the docs.
 exC :: Int -> [a] -> [a]
 exC = todo
 
--- - [ ] **d** Type @(a -> Bool) -> [a] -> [a]@. Keep every element that
--- passes the test (not just the ones at the start).
+-- - [ ] **d** Keep EVERY element that passes a predicate, in original order
+-- (not just matching elements at the start). Search: (a -> Bool) -> [a] -> [a]
+-- A predicate is a function returning Bool. For example, with even and
+-- [1, 2, 3, 4], the result should be [2, 4].
 exD :: (a -> Bool) -> [a] -> [a]
 exD = todo
 
--- - [ ] **e** Type @[[a]] -> [a]@. Join all the inner lists into one.
+-- - [ ] **e** Join all the inner lists into one, preserving their order.
+-- Search: [[a]] -> [a]. Empty inner lists contribute no elements, and an
+-- empty outer list gives an empty result.
 exE :: [[a]] -> [a]
 exE = todo
 
--- - [ ] **f** Type @[Int] -> [Int]@. Smallest to largest.
+-- - [ ] **f** Sort a list of Int from smallest to largest. Keep duplicates.
+-- Search: [Int] -> [Int]; if needed, try [a] -> [a] or "sort".
+-- Expect an ordering constraint in the library type, not specifically Int.
 exF :: [Int] -> [Int]
 exF = todo
 
--- - [ ] **g** Type @String -> [String]@. Split text into words.
+-- - [ ] **g** Split text into words separated by whitespace (including
+-- spaces, tabs, and newlines). Search: String -> [String]. Repeated or
+-- surrounding whitespace must not produce empty words; empty text gives [].
 exG :: String -> [String]
 exG = todo
 
--- - [ ] **h** Type @Char -> Bool@. Is the character a digit (0 to 9)?
+-- - [ ] **h** Is a character one of the ASCII digits '0' through '9'?
+-- Search: Char -> Bool, or "digit". Read the docs: character classifiers
+-- differ on which Unicode characters count. Other characters give False.
 exH :: Char -> Bool
 exH = todo
 
--- - [ ] **i** Type @Int -> Int -> Int@. The larger of two numbers.
+-- - [ ] **i** Return the larger of two Int inputs (or their value if equal).
+-- Search: Int -> Int -> Int; if needed, try a -> a -> a or "larger".
+-- The library function may work for any ordered type, not just Int.
 exI :: Int -> Int -> Int
 exI = todo
 
--- - [ ] **j** Type @[a] -> [(Int, a)]@. Pair every element with its
--- position, starting from 0. No single function does this. Hoogle for the
--- pieces: a function that pairs two lists, and a way to write "0, 1, 2, ...".
+-- - [ ] **j** Pair each list element with its position, starting from 0.
+-- Requested use: [a] -> [(Int, a)]. For "ab", return [(0, 'a'), (1, 'b')].
+-- Do not assume Hoogle has a single function with that exact signature.
+-- Build this answer from two pieces:
+--
+-- 1. Search [a] -> [b] -> [(a, b)] for a function that pairs corresponding
+--    elements of two lists. Read what happens when their lengths differ.
+-- 2. The expression [0 ..] is Haskell syntax for the infinite list
+--    0, 1, 2, ... . It is syntax, not a function to find on Hoogle. Only
+--    the positions needed for the input list should appear in the result.
+--
+-- Write exJ xs = ... using the pairing function, [0 ..], and xs. Put the
+-- positions first in each pair. The given signature makes them Int.
 exJ :: [a] -> [(Int, a)]
 exJ = todo
 
--- - [ ] **k** Type @Int -> Maybe Int -> Int@. The number inside the Just,
--- or the default (first argument) if it is Nothing.
+-- - [ ] **k** Given a default Int and a Maybe Int, return the value inside
+-- Just, or the default if it is Nothing. Search: Int -> Maybe Int -> Int;
+-- if needed, generalize it to a -> Maybe a -> a.
+-- Read the docs to confirm the argument order: the default comes FIRST.
+-- For example, exK 10 (Just 3) is 3, and exK 10 Nothing is 10.
 exK :: Int -> Maybe Int -> Int
 exK = todo
 
--- - [ ] **l** Type @[String] -> String@. Join the strings with a single
--- space between them.
+-- - [ ] **l** Join strings with exactly one space BETWEEN adjacent entries,
+-- with no extra space added at the end. Search: [String] -> String.
+-- Empty entries are still entries: ["a", "", "b"] gives "a  b".
+-- An empty list gives "". This does not undo all whitespace changes in g.
 exL :: [String] -> String
 exL = todo
 
@@ -97,22 +150,51 @@ main =
   runChecks "Set 1 / C_Hoogle"
     [ check "a" 9 (exA [3, 9, 2])
     , check "a (negative)" (-1) (exA [-5, -1, -7])
+    , check "a (singleton)" 4 (exA [4])
     , check "b" "cba" (exB "abc")
     , check "b (numbers)" [3, 2, 1] (exB [1, 2, 3 :: Int])
+    , check "b (empty)" ([] :: [Int]) (exB [])
     , check "c" [1, 2] (exC 2 [1, 2, 3 :: Int])
+    , check "c (longer)" [1, 2] (exC 5 [1, 2 :: Int])
+    , check "c (zero)" ([] :: [Int]) (exC 0 [1, 2])
+    , check "c (negative)" ([] :: [Int]) (exC (-1) [1, 2])
+    , check "c (empty)" ([] :: [Int]) (exC 2 [])
     , check "d" [2, 4] (exD even [1, 2, 3, 4 :: Int])
+    , check "d (none)" ([] :: [Int]) (exD even [1, 3])
+    , check "d (empty)" ([] :: [Int]) (exD even [])
     , check "e" [1, 2, 3] (exE [[1], [2, 3 :: Int]])
+    , check "e (empty inner)" [1, 2] (exE [[], [1], [], [2 :: Int]])
+    , check "e (empty outer)" ([] :: [Int]) (exE [])
     , check "f" [1, 2, 3] (exF [3, 1, 2])
+    , check "f (duplicates)" [-2, 1, 1, 3] (exF [1, 3, -2, 1])
+    , check "f (empty)" [] (exF [])
     , check "g" ["hello", "big", "world"] (exG "hello big world")
+    , check "g (whitespace)" ["hello", "world", "again"] (exG " \thello  world\nagain ")
+    , check "g (empty)" [] (exG "")
+    , check "g (only whitespace)" [] (exG " \t\n")
     , check "h" True (exH '7')
+    , check "h (zero)" True (exH '0')
+    , check "h (nine)" True (exH '9')
     , check "h (letter)" False (exH 'x')
     , check "h (space)" False (exH ' ')
+    , check "h (before zero)" False (exH '/')
+    , check "h (after nine)" False (exH ':')
+    , check "h (non-ASCII digit)" False (exH '\x0663')
     , check "i" 8 (exI 3 8)
     , check "i (swapped)" 8 (exI 8 3)
+    , check "i (negative)" (-2) (exI (-2) (-5))
+    , check "i (equal)" 4 (exI 4 4)
     , check "j" [(0, 'a'), (1, 'b'), (2, 'c')] (exJ "abc")
+    , check "j (empty)" ([] :: [(Int, Char)]) (exJ "")
+    , check "j (numbers)" [(0, 8), (1, 8)] (exJ [8, 8 :: Int])
     , check "k" 5 (exK 0 (Just 5))
     , check "k (nothing)" 0 (exK 0 Nothing)
+    , check "k (nonzero default)" 10 (exK 10 Nothing)
+    , check "k (prefer just)" 3 (exK 10 (Just 3))
     , check "l" "a b c" (exL ["a", "b", "c"])
+    , check "l (empty)" "" (exL [])
+    , check "l (singleton)" "a" (exL ["a"])
+    , check "l (empty entry)" "a  b" (exL ["a", "", "b"])
     ]
 
 -- $> main

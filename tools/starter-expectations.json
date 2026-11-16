@@ -435,7 +435,7 @@
     ]
   },
   "Set01/C_Hoogle.hs": {
-    "review": "GHC 9.12.4: x=given/type check; blank=TODO; !=explicit starter fault or deferred type error",
+    "review": "GHC 9.12.4: each Hoogle starter remains TODO; added boundary cases deliberately expect not done",
     "checks": [
       [
         " ",
@@ -445,6 +445,11 @@
       [
         " ",
         "a (negative)",
+        ""
+      ],
+      [
+        " ",
+        "a (singleton)",
         ""
       ],
       [
@@ -459,7 +464,32 @@
       ],
       [
         " ",
+        "b (empty)",
+        ""
+      ],
+      [
+        " ",
         "c",
+        ""
+      ],
+      [
+        " ",
+        "c (longer)",
+        ""
+      ],
+      [
+        " ",
+        "c (zero)",
+        ""
+      ],
+      [
+        " ",
+        "c (negative)",
+        ""
+      ],
+      [
+        " ",
+        "c (empty)",
         ""
       ],
       [
@@ -469,7 +499,27 @@
       ],
       [
         " ",
+        "d (none)",
+        ""
+      ],
+      [
+        " ",
+        "d (empty)",
+        ""
+      ],
+      [
+        " ",
         "e",
+        ""
+      ],
+      [
+        " ",
+        "e (empty inner)",
+        ""
+      ],
+      [
+        " ",
+        "e (empty outer)",
         ""
       ],
       [
@@ -479,12 +529,47 @@
       ],
       [
         " ",
+        "f (duplicates)",
+        ""
+      ],
+      [
+        " ",
+        "f (empty)",
+        ""
+      ],
+      [
+        " ",
         "g",
         ""
       ],
       [
         " ",
+        "g (whitespace)",
+        ""
+      ],
+      [
+        " ",
+        "g (empty)",
+        ""
+      ],
+      [
+        " ",
+        "g (only whitespace)",
+        ""
+      ],
+      [
+        " ",
         "h",
+        ""
+      ],
+      [
+        " ",
+        "h (zero)",
+        ""
+      ],
+      [
+        " ",
+        "h (nine)",
         ""
       ],
       [
@@ -499,6 +584,21 @@
       ],
       [
         " ",
+        "h (before zero)",
+        ""
+      ],
+      [
+        " ",
+        "h (after nine)",
+        ""
+      ],
+      [
+        " ",
+        "h (non-ASCII digit)",
+        ""
+      ],
+      [
+        " ",
         "i",
         ""
       ],
@@ -509,7 +609,27 @@
       ],
       [
         " ",
+        "i (negative)",
+        ""
+      ],
+      [
+        " ",
+        "i (equal)",
+        ""
+      ],
+      [
+        " ",
         "j",
+        ""
+      ],
+      [
+        " ",
+        "j (empty)",
+        ""
+      ],
+      [
+        " ",
+        "j (numbers)",
         ""
       ],
       [
@@ -524,7 +644,32 @@
       ],
       [
         " ",
+        "k (nonzero default)",
+        ""
+      ],
+      [
+        " ",
+        "k (prefer just)",
+        ""
+      ],
+      [
+        " ",
         "l",
+        ""
+      ],
+      [
+        " ",
+        "l (empty)",
+        ""
+      ],
+      [
+        " ",
+        "l (singleton)",
+        ""
+      ],
+      [
+        " ",
+        "l (empty entry)",
         ""
       ]
     ]

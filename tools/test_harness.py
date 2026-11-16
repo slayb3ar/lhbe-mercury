@@ -67,6 +67,30 @@ class HarnessTests(unittest.TestCase):
             finally:
                 path.write_text(original)
 
+    def test_hoogle_plausible_wrong_candidates_rejected(self):
+        path = ROOT / "solutions/Set01/C_Hoogle.hs"
+        original = path.read_text()
+        mutations = [
+            ("exA = maximum", "exA xs = max 0 (maximum xs)", "a (negative)"),
+            ("exC = take", "exC = drop", "c"),
+            ("exD = filter", "exD = takeWhile", "d"),
+            ("exF = sort", "exF = nub . sort", "f (duplicates)"),
+            ("exG = words", "exG = lines", "g"),
+            ("exH = isDigit", "exH = isNumber", "h (non-ASCII digit)"),
+            ("exJ xs = zip [0 ..] xs", "exJ xs = zip [1 ..] xs", "j"),
+            ("exK = fromMaybe", "exK _ mx = fromMaybe 0 mx", "k (nonzero default)"),
+            ("exL = unwords", "exL = unlines", "l (singleton)"),
+        ]
+        try:
+            for old, new, label in mutations:
+                with self.subTest(candidate=new):
+                    self.assertIn(old, original)
+                    path.write_text(original.replace(old, new))
+                    rows = verify.run(ROOT / "solutions", "Set01/C_Hoogle.hs")
+                    self.assertTrue(any(r[0] == "!" and r[1] == label for r in rows), rows)
+        finally:
+            path.write_text(original)
+
     def test_ambiguity_versus_defaulting(self):
         scratch = ROOT.parent / (ROOT.name + "-Ambiguity.hs")
         try:
