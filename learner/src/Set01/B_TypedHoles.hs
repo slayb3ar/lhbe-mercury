@@ -1,22 +1,24 @@
 {-# OPTIONS_GHC -fdefer-typed-holes #-}
--- | Set 1, Module B: Typed holes
---
--- When you are not sure what to write, write an underscore @_@ instead. GHC
--- treats it as a "typed hole": it tells you the exact type of the missing
--- piece, and often suggests values in scope that would fit.
---
--- > exA = map _ [1, 2, 3]
---
--- The compiler output will say something like: "Found hole: _ :: Int -> Int",
--- followed by a list of "Valid hole fits include ...". That is GHC doing your
--- type reasoning for you. Read the type, decide what fits, fill the hole.
---
--- Each exercise gives you a starting expression with holes. Type it in as
--- your answer, read the holes, then replace them to match the goal. Holes
--- are only temporary: your final answer must have none left.
---
--- This module defers typed-hole errors, so an unfinished exercise shows its
--- hole details as a warning and the rest of the module still runs.
+
+{- | Set 1, Module B: Typed holes
+
+When you are not sure what to write, write an underscore @_@ instead. GHC
+treats it as a "typed hole": it tells you the exact type of the missing
+piece, and often suggests values in scope that would fit.
+
+> exA = map _ [1, 2, 3]
+
+The compiler output will say something like: "Found hole: _ :: Int -> Int",
+followed by a list of "Valid hole fits include ...". That is GHC doing your
+type reasoning for you. Read the type, decide what fits, fill the hole.
+
+Each exercise gives you a starting expression with holes. Type it in as
+your answer, read the holes, then replace them to match the goal. Holes
+are only temporary: your final answer must have none left.
+
+This module defers typed-hole errors, so an unfinished exercise shows its
+hole details as a warning and the rest of the module still runs.
+-}
 module Set01.B_TypedHoles where
 
 import Lhbe.Check
@@ -49,29 +51,29 @@ exampleMap = map (\n -> n * 10) [1, 2, 3]
 
 -- - [ ] **a** Goal: [2, 4, 6]. Start from: @exA = map _ [1, 2, 3]@
 exA :: [Int]
-exA = todo
+exA = map double [1, 2, 3]
 
 -- - [ ] **b** Goal: "olleh". Start from: @exB = _ "hello"@
 -- Several fits may typecheck. How do you choose?
 exB :: String
-exB = todo
+exB = reverse "hello"
 
 -- - [ ] **c** Goal: ["bb", "ccc"] (keep the long ones).
 -- Start from: @exC = filter _ ["a", "bb", "ccc"]@
 exC :: [String]
-exC = todo
+exC = filter ((/=) "a") ["a", "bb", "ccc"]
 
 -- - [ ] **d** Goal: [(1, 'a'), (2, 'b')]. Start from: @exD = zip _ _@
 -- There are two holes. What is the type of each?
 exD :: [(Int, Char)]
-exD = todo
+exD = zip [1, 2] ['a', 'b']
 
 -- - [ ] **e** Double the number first, then add one: exE 5 is 11, exE 0 is 1.
 -- Start from: @exE x = _ (_ x)@
 -- Two helpers fit both holes. Types permit either order; use the requested
 -- behaviour and a distinguishing input to choose.
 exE :: Int -> Int
-exE = todo
+exE x = addOne (double x)
 
 -- - [ ] **f** What is the type of the hole in @map _ ["a", "bb"] :: [Int]@?
 -- Put that expression in a scratch definition, read the hole, and write the
@@ -83,20 +85,20 @@ exF = todo
 -- Then fill the hole with something that has its own hole. Read each hole in
 -- turn.
 exG :: [[Int]]
-exG = todo
-
+exG = map (map double) [[1, 2], [3]]
 
 main :: IO ()
 main =
-  runChecks "Set 1 / B_TypedHoles"
-    [ check "a" [2, 4, 6] exA
-    , check "b" "olleh" exB
-    , check "c" ["bb", "ccc"] exC
-    , check "d" [(1, 'a'), (2, 'b')] exD
-    , check "e" 11 (exE 5)
-    , check "e (zero)" 1 (exE 0)
-    , checkWith "f" (\s -> filter (/= ' ') s `elem` ["String->Int", "[Char]->Int"]) exF
-    , check "g" [[2, 4], [6]] exG
-    ]
+    runChecks
+        "Set 1 / B_TypedHoles"
+        [ check "a" [2, 4, 6] exA
+        , check "b" "olleh" exB
+        , check "c" ["bb", "ccc"] exC
+        , check "d" [(1, 'a'), (2, 'b')] exD
+        , check "e" 11 (exE 5)
+        , check "e (zero)" 1 (exE 0)
+        , checkWith "f" (\s -> filter (/= ' ') s `elem` ["String->Int", "[Char]->Int"]) exF
+        , check "g" [[2, 4], [6]] exG
+        ]
 
 -- $> main
