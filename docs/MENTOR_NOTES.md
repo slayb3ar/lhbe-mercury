@@ -50,11 +50,13 @@ Do not edit by hand. Regenerate only in an isolated author copy with `uv run too
 
 ## Set01.C_Hoogle
 
-- The learner must reach for Hoogle first, not an LLM or web search. If they say they "just knew" a function, ask what its type is and how they'd check.
-- Exercises b, c, d, i: Hoogle shows several functions with each type; the description and tests choose. Ask "which others had that type, and what would they have done instead?"
-- Exercise j: first exercise where no single result matches. Watch whether the learner searches for the two parts (zip, a range) separately.
-- Exercise k: the argument order is the lesson. Ask how the type tells us which Int is the default.
-- Ask every learner how many Hoogle results they scanned before choosing. Target: quick, targeted scanning by type.
+- Ask the learner to show a Hoogle query and explain why a candidate fits. If type search is unhelpful, encourage generalizing the query or using documentation keywords; do not require a particular result ranking.
+- Exercises a, e, f, i: compare the requested signature with the library's more general type. Explain specialization without demanding mastery of Foldable or typeclasses yet. A different displayed type is not a failed search.
+- Exercise a deliberately excludes empty lists. Ask what the documentation says about maximum [] and why there is no biggest Int in an empty list. Do not invent a default value.
+- Exercises b, c, d, i: several candidates have compatible types. Ask how documentation and examples distinguish them; in d, contrast filter with takeWhile.
+- Exercise j combines zip with range syntax. Do not claim no single library function can do this. Explain that zip stops at the shorter input, so a finite input works with infinite positions.
+- Exercise k: the type shows the Maybe argument's position, but the type alone does not prove how the default Int is used. Confirm the behaviour and order from documentation and examples.
+- Exercises g, h, l: read precise library semantics for whitespace, ASCII digits versus other numeric characters, and separators rather than inferring them from function names.
 
 ## Set01.D_Map
 
