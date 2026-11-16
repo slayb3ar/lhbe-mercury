@@ -34,8 +34,8 @@ Do not edit by hand. Regenerate only in an isolated author copy with `uv run too
 
 - First check the flag works as described: with a signature missing, the module should still load, the test shows [!] with an exception, and the compiler shows an ambiguity warning. If the module refuses to load instead, remove the OPTIONS_GHC pragma; the exercises still work but become all-or-nothing.
 - The tests can only force a signature where the code is still polymorphic without one (every exercise here is, on purpose). If you add an exercise whose body is fully monomorphic (e.g. only Bool or String operations), the test passes with no signature and the learner can skip it; check those in PR review.
-- Ask for a prediction BEFORE the learner checks with :t, and a confidence level ("not too sure / pretty sure / no idea").
-- Exercise e: a learner may write `Num a => [a] -> a`, which is a fine signature but fails the test. Ask why the test might want a concrete type (it needs a type to print).
+- Ask the learner to translate each requested use into a signature BEFORE checking with :t, and give a confidence level. Do not imply that the implementation uniquely determines the requested concrete type.
+- Exercise e: `Num a => [a] -> a` is a valid, more general signature. Explain that this lesson deliberately requests concrete types to practise signature syntax; the test checks that requirement, not all valid Haskell types. Ask which restriction comes from the task and which relationship comes from the code.
 - Exercise g: parentheses in a type are the first real surprise. Ask what `Int -> Int -> Int` vs `(Int -> Int) -> Int` each mean.
 - Exercise k: ask the learner to read the signature aloud as English, then say what they could learn about `exK` from the type alone.
 
