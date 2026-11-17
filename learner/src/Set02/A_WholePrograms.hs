@@ -45,63 +45,106 @@ greetWith say name = say (greeting name)
 -- ---------------------------------------------------------------------
 -- Exercises
 -- ---------------------------------------------------------------------
+--
+-- Replace each `todo` with your implementation of the named function.
+-- You may add argument names on the left of `=` as in the worked example.
+-- Read arrows from left to right: String -> String takes one String and
+-- returns a String; it does not print anything. A result of IO () instead
+-- describes an action to run. In these tasks, "say" means call the supplied
+-- function `say`, not `putStrLn` directly (except in manual tasks i and j).
+-- The checks below show example inputs and expected results; your function
+-- must also work for other inputs, not just the names and items shown.
 
--- - [ ] **a** The text "Goodbye, Ada." for the name "Ada".
+-- - [ ] **a** Implement `farewell`: take a name and return the farewell
+-- text as a String. Follow the pure `greeting` example above, but use
+-- "Goodbye, " before the name and a full stop after it (not an exclamation
+-- mark). Keep the comma and space. Do not print or use IO in this task.
+-- @farewell "Ada"@ should return "Goodbye, Ada.";
+-- @farewell "Bo"@ should return "Goodbye, Bo.".
 farewell :: String -> String
 farewell = todo
 
--- - [ ] **b** The action that says the farewell. Mirror `greetWith`, and
--- reuse `farewell`.
+-- - [ ] **b** Implement `farewellWith`: take a printing function `say`
+-- and a name, and return an action that calls `say` once with the text
+-- from `farewell`. Mirror `greetWith`; do not rebuild the farewell text.
+-- @farewellWith putStrLn "Bo"@ should print Goodbye, Bo. on one line.
 farewellWith :: (String -> IO ()) -> String -> IO ()
 farewellWith = todo
 
--- - [ ] **c** One invoice line: @invoiceLine "Widget" 3@ is "Widget x3".
--- The quantity is an Int, so it needs converting.
+-- - [ ] **c** Implement `invoiceLine`: take an item name and an Int
+-- quantity, and return one String; do not print it.
+-- @invoiceLine "Widget" 3@ should return "Widget x3" (one space before x).
+-- Convert the quantity to text; zero should appear as 0.
 invoiceLine :: String -> Int -> String
 invoiceLine = todo
 
--- - [ ] **d** The action that says one invoice line.
+-- - [ ] **d** Implement `printInvoiceLine`: take `say`, an item name,
+-- and a quantity. Reuse `invoiceLine` and return an action that passes its
+-- result to `say` once. This is the same pure-text/action split as a/b.
 printInvoiceLine :: (String -> IO ()) -> String -> Int -> IO ()
 printInvoiceLine = todo
 
--- - [ ] **e** Say "Total: " followed by the sum of the prices.
--- @reportTotal say [10, 20, 30]@ says "Total: 60".
+-- - [ ] **e** Implement `reportTotal`: take `say` and a list of Int
+-- prices. Return an action that calls `say` once with "Total: " followed
+-- by the sum as text. @reportTotal say [10, 20, 30]@ says "Total: 60".
+-- An empty list should say "Total: 0".
 reportTotal :: (String -> IO ()) -> [Int] -> IO ()
 reportTotal = todo
 
--- - [ ] **f** Say the greeting, then the farewell. Use `andThen`.
+-- - [ ] **f** Implement `welcomeAndFarewell`: take `say` and a name.
+-- Reuse `greetWith` and `farewellWith`, joining their actions with `andThen`.
+-- When run, the action must say the greeting first, then the farewell,
+-- using the same name and the same `say` function for both.
 welcomeAndFarewell :: (String -> IO ()) -> String -> IO ()
 welcomeAndFarewell = todo
 
--- - [ ] **g** A whole receipt as one String: one invoice line per item,
--- separated by a newline, with no newline after the last line.
+-- - [ ] **g** Implement `receiptText`: take a list of (item, quantity)
+-- pairs and return one String; do not print it. Reuse `invoiceLine` for
+-- each pair, preserve the list order, and join the lines with a newline
+-- between them, with no newline after the last line.
 -- @receiptText [("Widget", 3), ("Gadget", 1)]@ is "Widget x3\nGadget x1".
--- An empty list gives "". Find the joining function on Hoogle by its type.
+-- Here \n means a newline character, not a literal backslash and n.
+-- An empty list gives ""; one item gives just that invoice line.
+-- Find the joining function on Hoogle using String -> [String] -> String
+-- (separator, lines, result). Its library type may be more general.
 receiptText :: [(String, Int)] -> String
 receiptText = todo
 
--- - [ ] **h** Say the whole receipt in a single call to `say`.
+-- - [ ] **h** Implement `printReceipt`: take `say` and the item pairs.
+-- Reuse `receiptText` and pass the whole String to `say` in a single call,
+-- rather than calling `say` separately for each item. Even an empty list
+-- should call `say` once, with "".
 printReceipt :: (String -> IO ()) -> [(String, Int)] -> IO ()
 printReceipt = todo
 
--- MANUAL i: A real program: greet "Ada" using the real `putStrLn`.
--- Run it in GHCi (just type @welcome@) and watch it print.
+-- MANUAL i: Define `welcome` as an action that reuses `greetWith` to
+-- greet "Ada" using the real `putStrLn`, not a supplied `say` argument.
+-- Run it in GHCi (type @welcome@): it should print Hello, Ada! on one line.
+-- This is checked by you, not by `main`.
 welcome :: IO ()
 welcome = todo
 
--- MANUAL j: The same with the name left open. The type of the whole
--- expression is the clue: what is the type of @greetWith putStrLn@?
+-- MANUAL j: Define `greetPrinter` by supplying only the printing
+-- function to `greetWith`, leaving the name argument for its caller.
+-- What is the type of @greetWith putStrLn@? Compare it with the signature
+-- below. In GHCi, @greetPrinter "Bo"@ should print Hello, Bo! on one line.
+-- This is also checked by you, not by `main`.
 greetPrinter :: String -> IO ()
 greetPrinter = todo
 
--- - [ ] **k** Say "<item>: <n> in stock" when the quantity is above zero,
--- otherwise "<item>: out of stock". Both branches of the `if` must be
--- actions.
+-- - [ ] **k** Implement `reportStock`: take `say`, an item name, and an
+-- Int quantity. Return an action that calls `say` once. For a positive
+-- quantity, say "<item>: <n> in stock"; for zero or a negative quantity,
+-- say "<item>: out of stock". Replace the placeholders with the actual
+-- item and quantity, e.g. "Widget: 5 in stock". Use an `if` whose two
+-- branches are actions, as required by the IO () result type.
 reportStock :: (String -> IO ()) -> String -> Int -> IO ()
 reportStock = todo
 
--- - [ ] **l** Stretch: take any action and make a new action that runs it
--- twice.
+-- - [ ] **l** Stretch: implement `twice`. Take an IO () action and use
+-- `andThen` to return a new action that runs the supplied action twice,
+-- completing the first run before starting the second. It must work for
+-- any supplied action, not just printing; you do not need its result.
 twice :: IO () -> IO ()
 twice = todo
 
