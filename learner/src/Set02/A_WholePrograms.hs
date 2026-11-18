@@ -1,23 +1,24 @@
--- | Set 2, Module A: Whole programs
---
--- A program is one expression, built from smaller expressions, like
--- everything else so far. Its name is @main@ and its type is @IO ()@.
---
--- A value of type @IO a@ is an /action/: a description of something to do,
--- such as printing. Defining an action does not do it; running it does.
--- The @a@ is the type of the result the action produces. @()@ is the type
--- with only one value, used when there is nothing interesting to produce.
---
--- > putStrLn :: String -> IO ()
---
--- gives an action that prints a String and starts a new line.
---
--- To make the exercises testable, our functions take the printing function
--- as an argument, called @say@. Pass @putStrLn@ to see real output:
--- @greetWith putStrLn "Ada"@. The tests pass a function that records instead.
---
--- To run two actions one after the other, use the provided @andThen@.
--- The next module shows a nicer way to write sequences.
+{- | Set 2, Module A: Whole programs
+
+A program is one expression, built from smaller expressions, like
+everything else so far. Its name is @main@ and its type is @IO ()@.
+
+A value of type @IO a@ is an /action/: a description of something to do,
+such as printing. Defining an action does not do it; running it does.
+The @a@ is the type of the result the action produces. @()@ is the type
+with only one value, used when there is nothing interesting to produce.
+
+> putStrLn :: String -> IO ()
+
+gives an action that prints a String and starts a new line.
+
+To make the exercises testable, our functions take the printing function
+as an argument, called @say@. Pass @putStrLn@ to see real output:
+@greetWith putStrLn "Ada"@. The tests pass a function that records instead.
+
+To run two actions one after the other, use the provided @andThen@.
+The next module shows a nicer way to write sequences.
+-}
 module Set02.A_WholePrograms where
 
 import Data.IORef
@@ -62,34 +63,34 @@ greetWith say name = say (greeting name)
 -- @farewell "Ada"@ should return "Goodbye, Ada.";
 -- @farewell "Bo"@ should return "Goodbye, Bo.".
 farewell :: String -> String
-farewell = todo
+farewell name = "Goodbye, " ++ name ++ "."
 
 -- - [ ] **b** Implement `farewellWith`: take a printing function `say`
 -- and a name, and return an action that calls `say` once with the text
 -- from `farewell`. Mirror `greetWith`; do not rebuild the farewell text.
 -- @farewellWith putStrLn "Bo"@ should print Goodbye, Bo. on one line.
 farewellWith :: (String -> IO ()) -> String -> IO ()
-farewellWith = todo
+farewellWith say name = say (farewell name)
 
 -- - [ ] **c** Implement `invoiceLine`: take an item name and an Int
 -- quantity, and return one String; do not print it.
 -- @invoiceLine "Widget" 3@ should return "Widget x3" (one space before x).
 -- Convert the quantity to text; zero should appear as 0.
 invoiceLine :: String -> Int -> String
-invoiceLine = todo
+invoiceLine i x = i ++ " x" ++ show x
 
 -- - [ ] **d** Implement `printInvoiceLine`: take `say`, an item name,
 -- and a quantity. Reuse `invoiceLine` and return an action that passes its
 -- result to `say` once. This is the same pure-text/action split as a/b.
 printInvoiceLine :: (String -> IO ()) -> String -> Int -> IO ()
-printInvoiceLine = todo
+printInvoiceLine say name qty = say (invoiceLine name qty)
 
 -- - [ ] **e** Implement `reportTotal`: take `say` and a list of Int
 -- prices. Return an action that calls `say` once with "Total: " followed
 -- by the sum as text. @reportTotal say [10, 20, 30]@ says "Total: 60".
 -- An empty list should say "Total: 0".
 reportTotal :: (String -> IO ()) -> [Int] -> IO ()
-reportTotal = todo
+reportTotal say xs = 
 
 -- - [ ] **f** Implement `welcomeAndFarewell`: take `say` and a name.
 -- Reuse `greetWith` and `farewellWith`, joining their actions with `andThen`.
@@ -148,42 +149,42 @@ reportStock = todo
 twice :: IO () -> IO ()
 twice = todo
 
-
 main :: IO ()
 main =
-  runChecks "Set 2 / A_WholePrograms"
-    [ check "a" "Goodbye, Ada." (farewell "Ada")
-    , check "a (other name)" "Goodbye, Bo." (farewell "Bo")
-    , checkIO "b" ["Goodbye, Ada."] (captureOutput (\say -> farewellWith say "Ada"))
-    , check "c" "Widget x3" (invoiceLine "Widget" 3)
-    , check "c (zero)" "Gadget x0" (invoiceLine "Gadget" 0)
-    , checkIO "d" ["Widget x3"] (captureOutput (\say -> printInvoiceLine say "Widget" 3))
-    , checkIO "e" ["Total: 60"] (captureOutput (\say -> reportTotal say [10, 20, 30]))
-    , checkIO "e (edge)" ["Total: 0"] (captureOutput (\say -> reportTotal say [])) -- check "e (edge)"
-    , checkIO "f" ["Hello, Ada!", "Goodbye, Ada."] (captureOutput (\say -> welcomeAndFarewell say "Ada"))
-    , check "g" "Widget x3\nGadget x1" (receiptText [("Widget", 3), ("Gadget", 1)])
-    , check "g (one)" "Widget x3" (receiptText [("Widget", 3)])
-    , check "g (edge)" "" (receiptText [])
-    , checkIO "h" ["Widget x3\nGadget x1"] (captureOutput (\say -> printReceipt say [("Widget", 3), ("Gadget", 1)]))
-    , checkIO "k" ["Widget: 5 in stock"] (captureOutput (\say -> reportStock say "Widget" 5))
-    , checkIO "k (zero)" ["Widget: out of stock"] (captureOutput (\say -> reportStock say "Widget" 0)) -- check "k (zero)"
-    , checkIO "l" 2 (countRuns twice)
-    , checkIO "l (order)" ["x", "y", "x", "y"] (captureOutput (\say -> twice (say "x" `andThen` say "y"))) -- check "l (order)"
-    ]
+    runChecks
+        "Set 2 / A_WholePrograms"
+        [ check "a" "Goodbye, Ada." (farewell "Ada")
+        , check "a (other name)" "Goodbye, Bo." (farewell "Bo")
+        , checkIO "b" ["Goodbye, Ada."] (captureOutput (\say -> farewellWith say "Ada"))
+        , check "c" "Widget x3" (invoiceLine "Widget" 3)
+        , check "c (zero)" "Gadget x0" (invoiceLine "Gadget" 0)
+        , checkIO "d" ["Widget x3"] (captureOutput (\say -> printInvoiceLine say "Widget" 3))
+        , checkIO "e" ["Total: 60"] (captureOutput (\say -> reportTotal say [10, 20, 30]))
+        , checkIO "e (edge)" ["Total: 0"] (captureOutput (\say -> reportTotal say [])) -- check "e (edge)"
+        , checkIO "f" ["Hello, Ada!", "Goodbye, Ada."] (captureOutput (\say -> welcomeAndFarewell say "Ada"))
+        , check "g" "Widget x3\nGadget x1" (receiptText [("Widget", 3), ("Gadget", 1)])
+        , check "g (one)" "Widget x3" (receiptText [("Widget", 3)])
+        , check "g (edge)" "" (receiptText [])
+        , checkIO "h" ["Widget x3\nGadget x1"] (captureOutput (\say -> printReceipt say [("Widget", 3), ("Gadget", 1)]))
+        , checkIO "k" ["Widget: 5 in stock"] (captureOutput (\say -> reportStock say "Widget" 5))
+        , checkIO "k (zero)" ["Widget: out of stock"] (captureOutput (\say -> reportStock say "Widget" 0)) -- check "k (zero)"
+        , checkIO "l" 2 (countRuns twice)
+        , checkIO "l (order)" ["x", "y", "x", "y"] (captureOutput (\say -> twice (say "x" `andThen` say "y"))) -- check "l (order)"
+        ]
 
 -- Test helpers (not part of the exercises): they run a program with a
 -- recording function in place of putStrLn.
 
 captureOutput :: ((String -> IO ()) -> IO ()) -> IO [String]
 captureOutput program = do
-  ref <- newIORef []
-  program (\s -> modifyIORef ref (++ [s]))
-  readIORef ref
+    ref <- newIORef []
+    program (\s -> modifyIORef ref (++ [s]))
+    readIORef ref
 
 countRuns :: (IO () -> IO ()) -> IO Int
 countRuns wrap = do
-  ref <- newIORef (0 :: Int)
-  wrap (modifyIORef ref (+ 1))
-  readIORef ref
+    ref <- newIORef (0 :: Int)
+    wrap (modifyIORef ref (+ 1))
+    readIORef ref
 
 -- $> main
